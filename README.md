@@ -5,6 +5,16 @@
 - **Demo video:** https://drive.google.com/file/d/1kQcKG03TtEa8uRZNg6kCiI1OKZRwr99N/view
 - **Live demo (open on your phone):** https://hima-dhafra.vercel.app
 
+**Judges: start with [JUDGES.md](JUDGES.md)** (2-minute walkthrough, data-flow diagram, what is live vs sample, what already exists, known limits).
+
+## Changes since Milestone 3
+
+Milestone 3 closed on Dec 15, 2026 at 23:59. Commits since then:
+
+- `4620d4d` (Dec 17, 2026): MIT licence and Milestone 3 test results added to this README.
+- Dec 19, 2026: added [JUDGES.md](JUDGES.md) and brought this README up to date (migration range, stale next steps, judge links).
+<!-- FINAL_CHANGES -->
+
 A hima is the traditional Arabian commons that the people who use it guard together. Hima turns campers and beach visitors in Al Dhafra into that guard: they log litter and wildlife where they stand, prove they left their pitch clean, and give researchers data they can use.
 
 - **Live app:** https://hima-dhafra.vercel.app (backup: https://parkar4308-cell.github.io/hima/)
@@ -47,7 +57,7 @@ Al Dhafra's beaches, dunes and islands are visited by thousands of campers, and 
 | App | Static installable web app (vanilla JS modules, Leaflet), works offline with a draft queue |
 | Hosting | Vercel, auto-deploys from the `platform` branch |
 | Data | Supabase (Postgres, PostGIS, Row Level Security, storage) |
-| Server functions | `suggest` (Gemini photo hints), `event-scout` (event import, allowlisted, capped), `reid-match` |
+| Server functions | `suggest` (Gemini photo hints, OpenRouter Qwen2.5-VL fallback), `event-scout` (event import, allowlisted, capped), `reid-match` |
 | Re-ID model | Modal (CPU, scales to zero, token-protected) |
 | Map tiles | Esri World Street Map; bins and recycling from OpenStreetMap |
 | Wildlife | iNaturalist public API (research grade, Creative Commons photos only) |
@@ -58,10 +68,10 @@ Running cost on free tiers: zero for the app, database and hosting; the Gemini a
 
 ## Setup
 
-1. **Database:** in the Supabase SQL editor, run every file in [`supabase/migrations/`](supabase/migrations/) in number order (`0001` to `0018`).
+1. **Database:** in the Supabase SQL editor, run every file in [`supabase/migrations/`](supabase/migrations/) in number order (`0001` to `0019`).
 2. **Checks** (each rolls back and prints pass or fail): [`rls_check_0011.sql`](supabase/tests/rls_check_0011.sql), [`presence_check.sql`](supabase/tests/presence_check.sql), [`integrity_check.sql`](supabase/tests/integrity_check.sql).
 3. **No demo data on the live project.** `supabase/seed_demo.sql` is for local development only.
-4. **Server function secrets** (Supabase, Edge Functions, Secrets): `GEMINI_API_KEY`; optional `GEMINI_MODEL`, `EVENT_FEED_URLS`, `EVENT_URL_ALLOWLIST`; for re-ID `REID_SPACE_URL` and `HF_TOKEN`.
+4. **Server function secrets** (Supabase, Edge Functions, Secrets): `GEMINI_API_KEY`; optional `OPENROUTER_API_KEY`, `GEMINI_MODEL`, `EVENT_FEED_URLS`, `EVENT_URL_ALLOWLIST`; for re-ID `REID_SPACE_URL` and `HF_TOKEN`.
 5. **Re-ID service (optional):** `modal secret create dhafra-reid REID_TOKEN=<random>`, then `python -m modal deploy supabase/reid/modal_app.py`. Matches below 0.55 similarity are never shown. Model licence: CC BY-NC 4.0, research use.
 6. **Places data:** `python scripts/build_places.py <research folder>` rebuilds `data/places.json`.
 7. **Limits:** 30 AI photo suggestions and 10 event imports per person per day.
@@ -78,7 +88,7 @@ node tests/inat.test.mjs
 node tests/places.test.mjs
 ```
 
-All 7 suites pass (checked Dec 17, 2026).
+All 7 suites pass (checked Dec 19, 2026). `tests/inat.test.mjs` makes a live network call.
 
 ## Testing with real people (Milestone 3, passed)
 
@@ -102,9 +112,9 @@ Tested on Dec 15, 2026, by real people on their own phones.
 
 One tester wrote: "Nothing everything was crystal clear."
 
-**What we learned:** the first minute is the hardest part, so the next step is a clearer first screen.
+**What we learned:** the first minute is the hardest part. Home was already simplified on Dec 15 (`7faca6a`) before the form answers came in, and first-minute understanding is still our lowest score.
 
-## Status and known gaps (Dec 17, 2026)
+## Status and known gaps (Dec 19, 2026)
 
 - **Deployed and checked:**
   - The app on Vercel.
@@ -118,10 +128,10 @@ One tester wrote: "Nothing everything was crystal clear."
   - offline sync after reconnecting
 - **Events:** most UAE environment organisers publish no calendar feed, so events are added by pasting a link or flyer; the daily scan reads the few feeds that exist.
 - **Next:**
-  - a home-screen install that works offline in the desert, with no app store needed
-  - a clearer first screen
-  - a field test at a real camp
-  - a local Al Dhafra partner
+  - a field test at a real camp in Al Dhafra
+  - a local Al Dhafra partner that asks campers for a Clean Exit (see "Who runs it" in [JUDGES.md](JUDGES.md))
+  - Clean Exit and check-in that queue offline (today only reports do)
+  - an Arabic interface
 
 ## License
 
