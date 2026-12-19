@@ -26,6 +26,22 @@ export const GROUPS = [
   ['other', 'Other'],
 ];
 
+// Clean Exit earns points only after 2 minutes at camp (server rule, "shorter than" reason).
+// Shared by #/checkout and the open-trip bar so nobody burns a trip in the first 30 seconds.
+export const MIN_STAY_S = 120;
+export function cleanExitWaitS(trip, now = Date.now()) {
+  const start = new Date(trip?.checkin_at).getTime();
+  if (!Number.isFinite(start)) return 0;
+  return Math.min(MIN_STAY_S, Math.max(0, Math.ceil(MIN_STAY_S - (now - start) / 1000)));
+}
+export const fmtMinSec = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+// Shown when a screen could not load because there is no signal, instead of an empty state that looks like lost data.
+export const OFFLINE_TEXT = 'You are offline. Showing nothing new until signal returns.';
+export function offlineNotice() {
+  return el('div', { class: 'notice-ochre', role: 'status' }, OFFLINE_TEXT);
+}
+
 export const state = {
   siteSlug: localStorage.getItem('dhafra:site') || 'mirfa-beach',
   lastFix: null,

@@ -4,7 +4,7 @@ import * as VR from './views-research.js';
 import * as VH from './views-help.js';
 import * as D from './data.js';
 import { say, closeSheet, friendlyError } from './ui.js';
-import { state } from './views-shared.js';
+import { state, cleanExitWaitS, fmtMinSec } from './views-shared.js';
 
 const routes = [
   [/^#\/?$/, () => V.home(), 'home'],
@@ -23,6 +23,7 @@ const routes = [
   [/^#\/record\/([0-9a-f-]+)$/, m => VR.record(m[1]), 'passport'],
 ];
 
+let tripTimer = 0;
 async function chrome() {
   const [trip, sites] = await Promise.all([
     D.openTrip().catch(() => null),
@@ -30,20 +31,41 @@ async function chrome() {
   ]);
   const bar = document.getElementById('tripbar');
   if (!bar) return;
+  clearInterval(tripTimer);
   bar.hidden = !trip;
   if (trip) {
     const mins = Math.max(0, Math.round((Date.now() - new Date(trip.checkin_at).getTime()) / 60000));
     const siteName = sites.find(s => s.id === trip.site_id)?.name_en
       || sites.find(s => s.slug === state.siteSlug)?.name_en
       || 'active site';
-    bar.replaceChildren(
-      document.createTextNode(`At ${siteName} · ${mins}m`),
-      Object.assign(document.createElement('a'), { href: '#/checkout', textContent: 'Clean Exit' }));
+    const link = Object.assign(document.createElement('a'), { href: '#/checkout', textContent: 'Clean Exit' });
+    const wait = Object.assign(document.createElement('span'), { className: 'tripbar-wait' });
+    bar.replaceChildren(document.createTextNode(`At ${siteName} · ${mins}m`), link);
+    // 2-minute rule: show the countdown next to the link so nobody checks out for 0 points by accident.
+    const paint = () => {
+      const s = cleanExitWaitS(trip);
+      if (s > 0) {
+        wait.textContent = `opens in ${fmtMinSec(s)}`;
+        if (!wait.isConnected) bar.insertBefore(wait, link);
+      } else {
+        wait.remove();
+        clearInterval(tripTimer);
+      }
+    };
+    paint();
+    if (cleanExitWaitS(trip) > 0) tripTimer = setInterval(paint, 1000);
   }
 }
 
-async function route() {
-  closeSheet();
+// Monotonic navigation counter: a slow view (Home runs 8 queries) that finishes after a newer tab
+// must not leave its screen on top (logic eval, Dec 19, 2026). If a stale view resolves after the
+// newer one has painted, the newer one is painted again.
+let navSeq = 0;
+let paintedSeq = 0;
+
+async function route(opts) {
+  const seq = ++navSeq;
+  if (opts?.repaint !== true) closeSheet();
   const hash = location.hash || '#/';
   for (const [re, fn, tab] of routes) {
     const m = hash.match(re);
@@ -52,8 +74,13 @@ async function route() {
       try {
         await fn(m);
       } catch (e) {
-        say(friendlyError(e));
+        if (seq === navSeq) say(friendlyError(e));
       }
+      if (seq !== navSeq) {
+        if (paintedSeq === navSeq) route({ repaint: true });
+        return;
+      }
+      paintedSeq = seq;
       chrome();
       return;
     }

@@ -10,6 +10,7 @@ import {
   COLORS, LITTER, GROUPS, state, setActiveSiteSlug, roleTopbarPill, explainLocation, getFixPrimed,
   leafletMap, dot, sensitiveCellLayer, recordLabel, rankOpenLitter,
   ensureContributor, openSitePickerSheet, openConfirmCleanSheet, openExportSheet, attachInatOverlay,
+  cleanExitWaitS, fmtMinSec, offlineNotice,
 } from './views-shared.js';
 import { fetchNearbyWaste, nearestByKind, WASTE_KINDS } from './nearby.js';
 import { PLACE_KINDS, filterPlaces, orderPlaces, directionsUrl as placeDirections, mapHash, placeFacts, terrainSvg, loadPlaces, distanceKm as placeKm, isLocked, GEM_UNLOCK_POINTS, KIND_LABEL } from './places.js';
@@ -120,7 +121,12 @@ function placesSection(points = 0) {
           el('p', { class: 'sub', textContent: `${points || 0} / ${GEM_UNLOCK_POINTS} points: do a Clean Exit to unlock` }),
           el('p', { class: 'place-rules', textContent: 'Reports and event check-ins earn points too.' }),
           el('div', { class: 'place-actions' },
-            el('a', { class: 'btn btn-outline btn-sm', href: '#/add', textContent: 'Earn points' }))));
+            el('a', { class: 'btn btn-outline btn-sm', href: '#/add', textContent: 'Earn points' })),
+          // Credit the blurred photo too (CC BY); the file page link waits for unlock so it can't name the spot.
+          p.photo && p.photo.url
+            ? el('div', { class: 'place-links' },
+              el('span', { class: 'place-credit', textContent: `Photo: ${p.photo.author || 'Wikimedia Commons'}, ${p.photo.license || 'see source'}` }))
+            : null));
     }
     const dir = placeDirections(p);
     const here = state.lastFix ? { lat: state.lastFix.lat, lng: state.lastFix.lng } : null;
@@ -977,8 +983,13 @@ export async function checkin(slug) {
 export async function checkout() {
   if (!configured()) return notReady();
   setTopbar({ title: 'Clean Exit', back: '#/' });
-  const trip = await D.openTrip().catch(() => null);
+  let tripErr = null;
+  const trip = await D.openTrip().catch(e => { tripErr = e; return null; });
   if (!trip) {
+    if (tripErr && D.isNetworkError(tripErr)) {
+      return render(el('div', {}, offlineNotice(),
+        el('div', { class: 'actions' }, el('button', { class: 'btn btn-outline', textContent: 'Try again', onclick: () => checkout() }))));
+    }
     return render(el('div', { class: 'empty' }, 'You have no open trip. ', el('a', { href: '#/', textContent: 'Pick a site to check in' })));
   }
 
@@ -1030,11 +1041,28 @@ export async function checkout() {
     pending = { fix, photo };
     return submitCheckOut();
   }
+  // 2-minute rule: count down on screen and keep the button shut until points are possible.
+  let waitS = cleanExitWaitS(trip);
+  const waitNote = el('div', { class: 'notice-ochre', role: 'status', 'aria-live': 'polite' });
+  const paintWait = () => {
+    waitS = cleanExitWaitS(trip);
+    waitNote.hidden = waitS <= 0;
+    waitNote.textContent = `Clean Exit opens in ${fmtMinSec(waitS)}, the minimum time at camp.`;
+    if (!running) btn.disabled = waitS > 0;
+  };
+  paintWait();
+  if (waitS > 0) {
+    const tick = setInterval(() => {
+      if (!waitNote.isConnected) { clearInterval(tick); return; }
+      paintWait();
+      if (waitS <= 0) clearInterval(tick);
+    }, 1000);
+  }
   btn.onclick = async () => {
-    if (running) return;
+    if (running || cleanExitWaitS(trip) > 0) return;
     running = true;
     btn.disabled = true;
-    try { await startCheckOut(); } finally { running = false; if (btn.isConnected) btn.disabled = false; }
+    try { await startCheckOut(); } finally { running = false; if (btn.isConnected) btn.disabled = cleanExitWaitS(trip) > 0; }
   };
 
   render(el('div', {},
@@ -1045,6 +1073,7 @@ export async function checkout() {
       el('h2', { textContent: 'Is the pitch clear of litter?' }),
       choice,
       el('p', { class: 'sub', textContent: 'Stand where you took the before photo and frame the same view.' })),
+    waitNote,
     el('div', { class: 'actions' }, btn)));
 }
 
@@ -1145,7 +1174,16 @@ export async function passport() {
       : el('a', { class: 'top-link', href: '#/signin', textContent: 'Researcher →' }),
   });
 
-  const [ledger, drafts] = await Promise.all([D.myLedger().catch(() => []), D.draftCount().catch(() => 0)]);
+  let ledgerErr = null;
+  const [ledger, drafts] = await Promise.all([D.myLedger().catch(e => { ledgerErr = e; return []; }), D.draftCount().catch(() => 0)]);
+  // No signal: say so instead of showing 0 points, which looks like a wiped passport.
+  if (ledgerErr && D.isNetworkError(ledgerErr)) {
+    return render(el('div', {},
+      el('div', { class: 'pad stack' }, el('h1', { textContent: p.display_name || 'Your impact passport' })),
+      offlineNotice(),
+      drafts ? el('p', { class: 'pad sub', textContent: `${drafts} record${drafts > 1 ? 's' : ''} saved on this phone, sent when signal returns.` }) : null,
+      el('div', { class: 'actions' }, el('button', { class: 'btn btn-outline', textContent: 'Try again', onclick: () => passport() }))));
+  }
   const s = summarise(ledger);
   const earnedCount = s.badges.filter(b => b.earned).length;
 

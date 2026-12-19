@@ -102,8 +102,22 @@ export async function siteList() {
     }
     if (error && isMigrationMissing(error)) missing0011.sites = true;
   }
-  const rows = check(await supa.from('sites').select('id, slug, name_en, name_ar, kind, radius_m, rules_note').order('name_en'));
-  return rows.map(s => ({ ...s, ...(FALLBACK_COORDS[s.slug] || { lat: 23.6, lng: 53.4 }) }));
+  try {
+    const rows = check(await supa.from('sites').select('id, slug, name_en, name_ar, kind, radius_m, rules_note').order('name_en'));
+    return rows.map(s => ({ ...s, ...(FALLBACK_COORDS[s.slug] || { lat: 23.6, lng: 53.4 }) }));
+  } catch (e) {
+    // No signal: use the last site list this phone saw (eval, Dec 19, 2026).
+    const cached = cachedSites();
+    if (cached && isNetworkError(e)) return cached;
+    throw e;
+  }
+}
+
+function cachedSites() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(SITES_KEY) || 'null');
+    return Array.isArray(rows) && rows.length ? rows : null;
+  } catch { return null; }
 }
 
 // Offline: the nearest known site the person is inside, from the cached site list (same rule as the server).

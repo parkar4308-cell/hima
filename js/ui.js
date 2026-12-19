@@ -38,30 +38,75 @@ export function setTopbar({ title = 'Hima', back = null, right = null } = {}) {
   bar.replaceChildren(left, rightWrap);
 }
 
+// Sheets stack: a sheet opened from inside another (location primer, contributor gate) sits on top,
+// and closing it brings the parent back with its inputs intact (a11y + flow eval, Dec 19, 2026).
+const sheetStack = [];
+let sheetSeq = 0;
+
+function syncSheets() {
+  const root = document.getElementById('sheet-root');
+  const shell = document.querySelector('.app-shell');
+  const open = sheetStack.length > 0;
+  sheetStack.forEach((s, i) => { s.panel.hidden = i !== sheetStack.length - 1; });
+  if (root) root.hidden = !open;
+  if (shell) {
+    shell.inert = open;
+    if (open) shell.setAttribute('aria-hidden', 'true'); else shell.removeAttribute('aria-hidden');
+  }
+}
+
+function onSheetKey(e) {
+  if (e.key !== 'Escape' || !sheetStack.length) return;
+  e.preventDefault();
+  sheetStack[sheetStack.length - 1].close();
+}
+
 export function openSheet({ title, body, onClose } = {}) {
   const root = document.getElementById('sheet-root');
   if (!root) return;
+  const prevFocus = document.activeElement;
+  const headId = `sheet-title-${++sheetSeq}`;
+  const entry = { panel: null, close: null };
+  let closed = false;
   const close = () => {
-    root.hidden = true;
-    root.replaceChildren();
+    if (closed) return;
+    closed = true;
+    const i = sheetStack.indexOf(entry);
+    if (i !== -1) sheetStack.splice(i, 1);
+    entry.panel.remove();
+    syncSheets();
+    if (!sheetStack.length) document.removeEventListener('keydown', onSheetKey);
+    if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') {
+      try { prevFocus.focus(); } catch { /* element gone or inert */ }
+    } else if (sheetStack.length) {
+      sheetStack[sheetStack.length - 1].panel.querySelector('.sheet-close')?.focus();
+    }
     if (onClose) onClose();
   };
-  const panel = el('div', { class: 'sheet-panel', role: 'dialog', 'aria-label': title || 'Options' },
+  entry.close = close;
+  const closeBtn = el('button', { class: 'sheet-close', 'aria-label': 'Close', textContent: '×', onclick: close });
+  const panel = el('div', { class: 'sheet-panel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': headId },
     el('div', { class: 'sheet-hd' },
-      el('h2', { textContent: title || '' }),
-      el('button', { class: 'sheet-close', 'aria-label': 'Close', textContent: '×', onclick: close })),
+      el('h2', { id: headId, textContent: title || 'Options' }),
+      closeBtn),
     typeof body === 'function' ? body(close) : body);
-  root.onclick = e => { if (e.target === root) close(); };
-  root.replaceChildren(panel);
-  root.hidden = false;
+  entry.panel = panel;
+  root.onclick = e => { if (e.target === root && sheetStack.length) sheetStack[sheetStack.length - 1].close(); };
+  root.append(panel);
+  sheetStack.push(entry);
+  if (sheetStack.length === 1) document.addEventListener('keydown', onSheetKey);
+  syncSheets();
+  closeBtn.focus();
   return close;
 }
 
+// Route changes drop every sheet without running their onClose hooks (same as before the stack).
 export function closeSheet() {
   const root = document.getElementById('sheet-root');
-  if (!root) return;
-  root.hidden = true;
-  root.replaceChildren();
+  sheetStack.length = 0;
+  document.removeEventListener('keydown', onSheetKey);
+  if (root) root.replaceChildren();
+  syncSheets();
 }
 
 export function busy(btn, text) {
