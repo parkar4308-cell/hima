@@ -12,12 +12,12 @@ Hima is a phone web app for people who camp on Al Dhafra's beaches and dunes. A 
 - **Demo video:** https://drive.google.com/file/d/1kQcKG03TtEa8uRZNg6kCiI1OKZRwr99N/view
 
 1. Open the link and pick a nickname (anonymous account, no email).
-2. Tap **Report litter or wildlife**, allow camera and location, take a photo, pick a tag (or wait for the AI hint) and save.
+2. Tap **Report litter or wildlife**, allow camera and location, take a photo of litter or an animal, then tap **Use AI guess** to see the AI name the litter type or species (or pick a tag yourself) and save. Save stays off until a photo and type are set.
 3. Tap **Camping here? Check in**, take a before photo.
 4. Wait 2 minutes, then tap **Leaving? Do your Clean Exit** and take an after photo. You will see the rule result and points.
 5. Open **Map** to see your record, bins and recycling, and nearby iNaturalist wildlife. Open **Passport** for points and the weekly leaderboard.
 
-Records only save where you physically are. If you are far from any known site, check-in creates a new spot at your location.
+Records only save where you physically are. If you are far from any known site, check-in asks before starting a new spot at your location.
 
 ### Testing tips for judges
 
@@ -78,7 +78,7 @@ How it is stored: `sites` (camp sites and visitor spots), `trips` (check-in and 
 | Event import (`event-scout`) | Live, limited | Link or flyer import via Gemini, allowlisted hosts, 10 per person per day. Most UAE organisers publish no feed, so the daily scan finds little |
 | iNaturalist wildlife overlay and "Help research" count | Live | Public API, research-grade only; falls back to a cached copy if the API fails |
 | Bins and recycling | Sample (snapshot) + live fallback | `data/osm_waste_uae.json` fetched from OpenStreetMap on Dec 14, 2026; live Overpass query if needed |
-| Places to go | Researched static list | `data/places.json`: 98 places in all 7 emirates (32 camping, 24 hiking, 42 nature spots), each with a source; some locations are approximate and labelled. 7 are in Al Dhafra |
+| Places to go | Researched static list | `data/places.json`: 97 places in all 7 emirates (31 camping, 24 hiking, 42 nature spots), each with a source; some locations are approximate and labelled. 7 are in Al Dhafra |
 | Clean Exit minimum time | Demo setting | Set to 2 minutes so testers could finish in one sitting (`0003`); meant to be about 120 minutes at a real camp |
 | Animal re-ID | Optional, researcher only | Deployed on Modal and checked end to end with one stored embedding. Off unless `REID_SPACE_URL` is set. Not part of the camper loop |
 | `supabase/seed_demo.sql` | Simulated | Local development only, never loaded on the live project |
@@ -160,5 +160,5 @@ This section is a plan. We have no partner or operator yet.
 - **Clean Exit is self-reported.** The rules check where and when, not whether the pitch is really clean; "needs a check" results wait for a person.
 - **Check-in and Clean Exit need signal.** Only litter and wildlife reports are queued offline.
 - **Hidden-gem lock is client-side.** The 5 quieter spots unlock at 30 points in the app, but their coordinates are in the public `data/places.json`. It is a reward, not protection.
-- **Places to go covers the whole UAE**; only 7 of the 98 places are in Al Dhafra.
+- **Places to go covers the whole UAE**; only 7 of the 97 places are in Al Dhafra.
 - **English only.** The database has Arabic name fields, but the interface is not translated yet.

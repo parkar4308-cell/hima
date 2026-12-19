@@ -14,7 +14,7 @@ await ok('places file never contains banned, closed or dangerous places', () => 
     assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lng), p.slug);
     assert.ok(/^https?:\/\//.test(p.source), p.slug);
   }
-  for (const banned of ['sir-bani-yas', 'khor-kalba', 'stairway-to-heaven', 'wadi-wurayah', 'wadi-khammed', 'mleiha-national-park'])
+  for (const banned of ['sir-bani-yas', 'khor-kalba', 'stairway-to-heaven', 'wadi-wurayah', 'wadi-khammed', 'mleiha-national-park', 'rak-jebel-yibir'])
     assert.ok(!places.some(p => p.slug === banned), banned);
 });
 

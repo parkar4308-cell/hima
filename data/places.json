@@ -320,7 +320,7 @@
       "approx": true,
       "status": "check",
       "designated": false,
-      "rules": "Nothing verified; Sharjah fines up to Dh2,000 for unauthorised pitching",
+      "rules": "No camping permit found for this spot. Pitching a tent without a permit in Sharjah can mean a fine of up to Dh2,000",
       "facilities": "none documented",
       "season": "Oct-Apr",
       "note": "Rock formations",
@@ -1352,29 +1352,6 @@
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ras_Al_Khaimah_-_Wadi_Al_Bih.jpg/960px-Ras_Al_Khaimah_-_Wadi_Al_Bih.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "page": "https://commons.wikimedia.org/wiki/File:Ras_Al_Khaimah_-_Wadi_Al_Bih.jpg",
         "author": "Skallistei",
-        "license": "CC BY-SA 4.0"
-      }
-    },
-    {
-      "slug": "rak-jebel-yibir",
-      "name": "Jebel Yibir",
-      "emirate": "Ras Al Khaimah",
-      "kind": "camp",
-      "terrain": "mountain",
-      "lat": 25.66,
-      "lng": 56.13,
-      "approx": true,
-      "status": "check",
-      "designated": false,
-      "rules": "Wild camping; no official rules found; avoid wadis in rain",
-      "facilities": "None",
-      "season": "Nov-Feb",
-      "note": "Campers' cold-weather alternative to Jais (Khaleej Times)",
-      "source": "https://www.khaleejtimes.com/uae/jebel-jais-temporary-closure-spots-for-campers",
-      "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Jabal_Yibir_-_2.jpg/960px-Jabal_Yibir_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:Jabal_Yibir_-_2.jpg",
-        "author": "IbrahimKumar",
         "license": "CC BY-SA 4.0"
       }
     },
