@@ -41,7 +41,10 @@ export function roleTopbarPill(profile) {
   if (profile && profile.role !== 'member' && !profile.anonymous) {
     return el('a', { class: 'role-pill is-research', href: '#/research', textContent: 'Research' });
   }
-  return el('a', { class: 'role-pill', href: '#/passport', textContent: profile?.display_name || 'Camper' });
+  // Signed out: say what the pill does (opens your passport), not a role name (eval, Dec 19, 2026).
+  const icon = el('span', { class: 'pill-icon', 'aria-hidden': 'true', innerHTML: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 16.5h7"/></svg>' });
+  if (!profile) return el('a', { class: 'role-pill', href: '#/passport', 'aria-label': 'Start your passport' }, icon, el('span', { textContent: 'Start' }));
+  return el('a', { class: 'role-pill', href: '#/passport', 'aria-label': 'Your passport' }, icon, el('span', { class: 'pill-name', textContent: profile.display_name || 'Passport' }));
 }
 
 export function leafletMap(node, center = [23.85, 53.35], zoom = 8) {
@@ -168,14 +171,14 @@ export function ensureContributor(onReady) {
       return;
     }
     const nameInput = el('input', {
-      type: 'text', maxLength: 30, value: p?.display_name || 'Camper',
+      type: 'text', maxLength: 30, value: p?.display_name || '',
       placeholder: 'Your first name or nickname', autocomplete: 'nickname',
     });
     const consent = el('input', { type: 'checkbox' });
     const btn = el('button', { class: 'btn btn-primary', textContent: 'Save and continue' });
     let finished = false;
     openSheet({
-      title: 'Before we save',
+      title: 'One-time setup: your passport',
       onClose: () => { if (!finished) resolve(null); },
       body: close => {
         btn.onclick = async () => {
@@ -196,7 +199,7 @@ export function ensureContributor(onReady) {
           }
         };
         return el('div', { class: 'pad-y stack' },
-          el('p', { class: 'sub', textContent: 'No email needed. Your nickname shows on your passport and on the weekly leaderboard (you can hide it in Passport). Photos carry no hidden location data.' }),
+          el('p', { class: 'sub', textContent: 'You only do this once on this phone. No email needed. Your nickname shows on your passport and the weekly leaderboard (you can hide it). Photos carry no hidden location data.' }),
           el('label', { class: 'field' }, 'Nickname', nameInput),
           el('label', { class: 'check' }, consent,
             el('span', { textContent: 'I am 18+. I will photograph the ground, litter and wildlife, not people. Records are shared as CC BY 4.0 open data with sensitive species blurred.' })),

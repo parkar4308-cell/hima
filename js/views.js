@@ -1,6 +1,6 @@
 // Core camper screens: Home (#/), Site Detail (#/site/:slug), Public Map (#/map),
 // Add Capture (#/add), Check-in (#/checkin/:slug), Check-out (#/checkout) + Result, Start (#/start), Passport (#/passport).
-import { el, say, render, busy, setTopbar, typeBadge, statusPill, relTime, fmtWhen, friendlyError } from './ui.js';
+import { el, say, render, busy, setTopbar, openSheet, typeBadge, statusPill, relTime, fmtWhen, friendlyError } from './ui.js';
 import { takePhoto } from './camera.js';
 import { getFix } from './geo.js';
 import * as D from './data.js';
@@ -27,8 +27,10 @@ async function checkInWhereYouAre(btn) {
     state.lastFix = fix;
     let near = await D.nearestSite(fix).catch(() => null);
     if (!near) {
+      // Ask before adding a spot to the shared map (eval, Dec 19, 2026): no silent inserts.
+      if (undo) undo();
+      if (!(await confirmNewSpot(fix))) return;
       near = await D.createSpot(fix, '');
-      say('No site here yet, so a new spot was started where you are.');
     }
     setActiveSiteSlug(near.slug);
     go('#/checkin/' + near.slug);
@@ -38,6 +40,20 @@ async function checkInWhereYouAre(btn) {
   } finally {
     if (undo) undo();
   }
+}
+function confirmNewSpot(fix) {
+  return new Promise(resolve => {
+    let answered = false;
+    openSheet({
+      title: 'No Hima site here yet',
+      onClose: () => { if (!answered) resolve(false); },
+      body: close => el('div', { class: 'pad-y stack' },
+        el('p', { textContent: `You are not inside a mapped site (GPS ±${Math.round(fix.accuracy || 0)} m). Start a new 500 m spot where you stand so you can check in?` }),
+        el('p', { class: 'sub', textContent: 'The public map shows only a rounded area for new spots.' }),
+        el('button', { class: 'btn btn-primary', textContent: 'Start a spot here', onclick: () => { answered = true; close(); resolve(true); } }),
+        el('button', { class: 'btn btn-quiet', textContent: 'Not now', onclick: () => { answered = true; close(); resolve(false); } })),
+    });
+  });
 }
 function checkInHereButton(label = 'Check in where you are') {
   const b = el('button', { class: 'btn btn-primary', textContent: label });
@@ -86,53 +102,71 @@ function placeArt(p, locked) {
   return art;
 }
 
+const PLACES_CAP = 12;
 function placesSection(points = 0) {
   const chips = el('div', { class: 'chips chips-scroll', role: 'group', 'aria-label': 'Place type' });
-  const row = el('ul', { class: 'place-row', 'aria-label': 'Places to go' });
+  const row = el('ul', { class: 'place-row', 'aria-label': 'Places to go' }, el('li', { class: 'empty', textContent: 'Loading places…' }));
   let kind = 'all';
   let places = [];
-  const draw = () => {
-    const here = state.lastFix ? { lat: state.lastFix.lat, lng: state.lastFix.lng } : null;
-    const shown = orderPlaces(filterPlaces(places, { kind }), here);
-    row.replaceChildren(...shown.map(p => {
-      if (isLocked(p, points)) {
-        const art = placeArt(p, true);
-        return el('li', { class: 'place-card place-locked' },
-          art,
-          el('div', { class: 'place-body' },
-            el('div', { class: 'place-tags' }, el('span', { class: 'place-gem', textContent: 'Hidden gem' })),
-            el('h3', { textContent: 'Locked spot in ' + p.emirate }),
-            el('p', { class: 'sub', textContent: `Earn ${GEM_UNLOCK_POINTS} points to unlock it. You have ${points || 0}.` }),
-            el('p', { class: 'place-rules', textContent: 'Do a Clean Exit, report litter or join an event to earn points.' }),
-            el('div', { class: 'place-actions' },
-              el('a', { class: 'btn btn-outline btn-sm', href: '#/add', textContent: 'Earn points' }))));
-      }
-      const dir = placeDirections(p);
-      const art = placeArt(p, false);
-      return el('li', { class: 'place-card' },
+  let showAll = false;
+  const card = p => {
+    if (isLocked(p, points)) {
+      const art = placeArt(p, true);
+      return el('li', { class: 'place-card place-locked' },
         art,
         el('div', { class: 'place-body' },
-          el('div', { class: 'place-tags' },
-            el('span', { class: 'place-kind', textContent: KIND_LABEL[p.kind] || 'Place' }),
-            p.gem ? el('span', { class: 'place-gem', textContent: 'Hidden gem, unlocked' }) : null,
-            p.status === 'check' ? el('span', { class: 'place-check', textContent: 'Check rules first' }) : null),
-          el('h3', { textContent: p.name }),
-          el('p', { class: 'sub', textContent: p.emirate + (here ? ` · ${Math.round(placeKm(here, p))} km away` : '') }),
-          el('p', { class: 'place-facts', textContent: placeFacts(p).join(' · ') }),
-          p.rules ? el('p', { class: 'place-rules', textContent: p.rules }) : null,
+          el('div', { class: 'place-tags' }, el('span', { class: 'place-gem', textContent: 'Hidden gem' })),
+          el('h3', { textContent: 'Locked spot in ' + p.emirate }),
+          el('p', { class: 'sub', textContent: `${points || 0} / ${GEM_UNLOCK_POINTS} points: do a Clean Exit to unlock` }),
+          el('p', { class: 'place-rules', textContent: 'Reports and event check-ins earn points too.' }),
           el('div', { class: 'place-actions' },
-            el('a', { class: 'btn btn-outline btn-sm', href: mapHash(p), textContent: 'Open on map' }),
-            dir
-              ? el('a', { class: 'btn btn-quiet btn-sm', href: dir, target: '_blank', rel: 'noopener noreferrer', textContent: 'Directions' })
-              : el('span', { class: 'place-approx', textContent: 'Approximate location' })),
+            el('a', { class: 'btn btn-outline btn-sm', href: '#/add', textContent: 'Earn points' }))));
+    }
+    const dir = placeDirections(p);
+    const here = state.lastFix ? { lat: state.lastFix.lat, lng: state.lastFix.lng } : null;
+    return el('li', { class: 'place-card' },
+      placeArt(p, false),
+      el('div', { class: 'place-body' },
+        el('div', { class: 'place-tags' },
+          el('span', { class: 'place-kind', textContent: KIND_LABEL[p.kind] || 'Place' }),
+          p.gem ? el('span', { class: 'place-gem', textContent: 'Hidden gem, unlocked' }) : null,
+          p.status === 'check' ? el('span', { class: 'place-check', textContent: 'Check rules first' }) : null),
+        el('h3', { textContent: p.name }),
+        el('p', { class: 'sub', textContent: p.emirate + (here ? ` · ${Math.round(placeKm(here, p))} km away` : '') }),
+        el('p', { class: 'place-facts', textContent: placeFacts(p).join(' · ') }),
+        p.rules ? el('p', { class: 'place-rules', textContent: p.rules }) : null,
+        el('div', { class: 'place-actions' },
+          el('a', { class: 'btn btn-outline btn-sm', href: mapHash(p), textContent: 'Open on map' }),
+          dir
+            ? el('a', { class: 'btn btn-quiet btn-sm', href: dir, target: '_blank', rel: 'noopener noreferrer', textContent: 'Directions' })
+            : el('span', { class: 'place-approx', textContent: 'Approximate location' })),
+        el('div', { class: 'place-links' },
           el('a', { class: 'place-src', href: p.source, target: '_blank', rel: 'noopener noreferrer', textContent: 'Source' }),
-          p.photo ? el('a', { class: 'place-credit', href: p.photo.page, target: '_blank', rel: 'noopener noreferrer', textContent: `Photo: ${p.photo.author}, ${p.photo.license}, Wikimedia Commons` }) : null));
-    }));
-    row.scrollLeft = 0;
+          p.photo ? el('a', { class: 'place-credit', href: p.photo.page, target: '_blank', rel: 'noopener noreferrer', textContent: `Photo: ${p.photo.author}, ${p.photo.license}` }) : null)));
+  };
+  const draw = () => {
+    const here = state.lastFix ? { lat: state.lastFix.lat, lng: state.lastFix.lng } : null;
+    const ordered = orderPlaces(filterPlaces(places, { kind }), here);
+    // Open places first, locked gems at the end, so the first swipe is never a blurred card.
+    const sorted = [...ordered.filter(p => !isLocked(p, points)), ...ordered.filter(p => isLocked(p, points))];
+    const shown = showAll ? sorted : sorted.slice(0, PLACES_CAP);
+    const items = shown.map(card);
+    if (!showAll && sorted.length > PLACES_CAP) {
+      items.push(el('li', { class: 'place-card place-more' },
+        el('button', {
+          type: 'button',
+          class: 'place-more-btn',
+          onclick: () => { showAll = true; draw(); },
+        },
+        el('strong', { textContent: `See all ${sorted.length} places` }),
+        el('span', { class: 'sub', textContent: 'Across the UAE, hidden gems last' }))));
+    }
+    row.replaceChildren(...(items.length ? items : [el('li', { class: 'empty', textContent: 'No places of this type yet.' })]));
+    if (!showAll) row.scrollLeft = 0;
   };
   PLACE_KINDS.forEach(([v, t]) => {
     const b = el('button', { textContent: t, 'aria-pressed': String(v === kind) });
-    b.onclick = () => { kind = v; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); };
+    b.onclick = () => { kind = v; showAll = false; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); };
     chips.append(b);
   });
   loadPlaces().then(list => { places = list; draw(); }).catch(() => {
@@ -140,22 +174,48 @@ function placesSection(points = 0) {
   });
   return el('section', {},
     el('div', { class: 'section-hd' }, el('h2', { textContent: 'Places to go' })),
-    el('p', { class: 'sub', style: 'padding:0 16px', textContent: `Camping spots, trails and nature spots across the UAE. Hidden gems unlock at ${GEM_UNLOCK_POINTS} points from Clean Exits and reports. Closed, banned and dangerous places are left out.` }),
+    el('p', { class: 'sub', style: 'padding:0 16px', textContent: `Al Dhafra camping spots and trails first. Hidden gems unlock at ${GEM_UNLOCK_POINTS} points. Closed, banned and dangerous places are left out.` }),
     chips,
     row);
 }
 
+const CHEVRON = '›';
 function helpBanner() {
   return el('a', { class: 'help-banner', href: '#/help' },
     el('div', {},
       el('strong', { textContent: 'Help scientists name UAE wildlife' }),
       el('div', { class: 'sub', textContent: 'Thousands of UAE photos are waiting for an ID, and night-sky counts need you.' })),
-    el('span', { style: 'color:var(--sea);font-weight:500', textContent: '>' }));
+    el('span', { class: 'chev', 'aria-hidden': 'true', textContent: CHEVRON }));
+}
+
+function howItWorks() {
+  return el('ol', { class: 'how-steps', 'aria-label': 'How Clean Exit works' },
+    el('li', {}, el('b', { textContent: '1' }), el('span', { textContent: 'Check in: photo your pitch' })),
+    el('li', {}, el('b', { textContent: '2' }), el('span', { textContent: 'Camp, then pack up' })),
+    el('li', {}, el('b', { textContent: '3' }), el('span', { textContent: 'Clean Exit: same photo, earn points' })));
 }
 
 export async function home() {
   if (!configured()) return notReady();
   setTopbar({ title: 'Hima', right: roleTopbarPill(null) });
+
+  // The hero and both buttons draw at once; data sections fill in below (eval, Dec 19, 2026).
+  const pinSvg = el('span', { innerHTML: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>' });
+  const siteLabel = el('span', { textContent: 'Finding your site…' });
+  const campSlot = el('div', { class: 'hero-2nd-slot' }, checkInHereButton('Camping here? Check in'));
+  campSlot.firstChild.className = 'btn btn-outline hero-2nd';
+  const siteStrip = el('section', { class: 'hero' },
+    el('h1', { class: 'hero-title', textContent: 'Leave it clean. Protect what lives here.' }),
+    el('p', { class: 'hero-sub', textContent: 'Litter on Al Dhafra\'s beaches and dunes reaches turtles and birds. Snap it in 10 seconds so the worst spots get cleaned first.' }),
+    el('a', { class: 'btn btn-primary hero-main', href: '#/add', textContent: 'Report litter or wildlife' }),
+    campSlot,
+    howItWorks(),
+    el('button', { class: 'hero-site', onclick: () => openSitePickerSheet(() => home()) },
+      pinSvg, siteLabel, el('span', { class: 'hero-site-change', textContent: 'Change' })));
+  const dataSlot = el('div', {}, el('p', { class: 'loading-line', textContent: 'Loading what is logged near you…' }));
+  const placesSlot = el('div', {});
+  const root = el('div', {}, siteStrip, dataSlot, placesSlot, helpBanner());
+  render(root);
 
   const [profile, sites, pubAll, inat, trip, ledger] = await Promise.all([
     D.profile().catch(() => null),
@@ -165,70 +225,61 @@ export async function home() {
     D.openTrip().catch(() => null),
     D.myLedger().catch(() => []),
   ]);
+  if (!root.isConnected) return; // person moved on while we loaded
 
   setTopbar({ title: 'Hima', right: roleTopbarPill(profile) });
+  const pass = summarise(ledger);
+  placesSlot.replaceChildren(placesSection(profile ? pass.points : 0));
+
+  if (trip) {
+    campSlot.replaceChildren(el('a', { class: 'btn btn-outline hero-2nd', href: '#/checkout', textContent: 'Leaving? Do your Clean Exit' }));
+  }
 
   let chosen = sites.find(s => s.slug === state.siteSlug) || sites[0] || { slug: 'mirfa-beach', name_en: 'Mirfa beach', kind: 'beach' };
   if (chosen.slug && chosen.slug !== state.siteSlug) setActiveSiteSlug(chosen.slug);
+  siteLabel.textContent = chosen.name_en;
 
   const [sum, requests] = await Promise.all([
     D.siteSummary(chosen.slug).catch(() => null),
     chosen.id ? D.listObservationRequests(chosen.id).catch(() => []) : Promise.resolve([]),
   ]);
+  if (!root.isConnected) return;
 
   const activeSite = sum?.site || chosen;
   const siteReports = pubAll.filter(r => r.site_id === activeSite.id);
   const nt = sum?.notrace_30d || {};
   const cleanExits = nt.pass || 0;
 
-  // Site selector line
   const distText = state.lastFix && activeSite.lat != null && typeof window.distanceKm === 'function'
     ? `${window.distanceKm(state.lastFix, activeSite).toFixed(1)} km away · `
     : '';
-  const pinSvg = el('span', { innerHTML: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>' });
+  siteLabel.textContent = `${distText}${activeSite.name_en}`;
 
-  // Tester feedback (Dec 15, 2026): "confusing", "a tourist won't spend this much time".
-  // Home now says the problem in one line and offers one main action.
-  const campBtn = trip
-    ? el('a', { class: 'btn btn-outline hero-2nd', href: '#/checkout', textContent: 'Leaving? Do your Clean Exit' })
-    : checkInHereButton('Camping here? Check in');
-  campBtn.className = 'btn btn-outline hero-2nd';
-  const siteStrip = el('section', { class: 'hero' },
-    el('h1', { class: 'hero-title', textContent: 'Leave it clean. Protect what lives here.' }),
-    el('p', { class: 'hero-sub', textContent: 'Litter on Al Dhafra\'s beaches and dunes reaches turtles and birds. Snap it in 10 seconds so the worst spots get cleaned first.' }),
-    el('a', { class: 'btn btn-primary hero-main', href: '#/add', textContent: 'Report litter or wildlife' }),
-    campBtn,
-    el('button', { class: 'hero-site', onclick: () => openSitePickerSheet(() => home()) },
-      pinSvg, el('span', { textContent: `${distText}${activeSite.name_en}` }), el('span', { class: 'hero-site-change', textContent: 'Change' })));
-
-  // 3-up live counts + shared monthly site total
-  // Clean here first (rank.js)
+  // Clean here first: only litter at this site, never a far-away fallback (eval, Dec 19, 2026).
   const siteRanked = rankOpenLitter(siteReports, inat);
-  const areaRanked = siteRanked.length ? siteRanked : rankOpenLitter(pubAll, inat);
-  const siteNameById = Object.fromEntries(sites.map(s => [s.id, s.name_en]));
-
+  const wildLine = r => (r.near > 0
+    ? `${r.near} wildlife record${r.near === 1 ? '' : 's'} within 5 km`
+    : r.km != null ? `Nearest wildlife record: ${r.km.toFixed(1)} km` : 'No wildlife records nearby yet');
   const cleanHereSection = el('section', {},
     el('div', { class: 'section-hd' },
-      el('h2', { textContent: 'Clean here first' }),
-      el('a', { href: '#/map', textContent: 'View priority map >' })),
-    areaRanked.length
-      ? el('ul', { class: 'list' }, areaRanked.slice(0, 2).map((r, i) => el('li', {},
+      el('h2', { textContent: `Clean here first` }),
+      el('a', { href: '#/map', textContent: `Priority map ${CHEVRON}` })),
+    siteRanked.length
+      ? el('ul', { class: 'list' }, siteRanked.slice(0, 2).map((r, i) => el('li', {},
           el('button', {
             class: 'rank-item',
-            onclick: () => openConfirmCleanSheet(r, siteNameById[r.site_id] || activeSite.name_en, () => home()),
+            onclick: () => openConfirmCleanSheet(r, activeSite.name_en, () => home()),
           },
           el('span', { class: 'rank-num', textContent: `${i + 1}.` }),
           typeBadge('litter'),
           el('div', { class: 'feed-main' },
             el('div', { class: 'feed-title-text', style: 'font-weight:500', textContent: r.title }),
-            el('div', {
-              class: 'feed-sub',
-              textContent: `${r.near} wildlife sighting${r.near === 1 ? '' : 's'} within 5 km${r.km != null ? ` (${r.km.toFixed(1)} km)` : ''}`,
-            })),
+            el('div', { class: 'feed-sub', textContent: `${activeSite.name_en} · ${wildLine(r)}` })),
           statusPill(r.status)))))
-      : el('p', { class: 'empty', textContent: 'No open litter reported at this site yet.' }));
+      : el('div', { class: 'empty-cta' },
+          el('p', { textContent: `No open litter reported at ${activeSite.name_en}.` }),
+          el('a', { class: 'btn btn-outline btn-sm', href: '#/add?kind=litter', textContent: 'Report litter here' })));
 
-  // Optional active observation request banner
   const reqBanner = requests[0]
     ? el('a', {
         class: 'note',
@@ -239,8 +290,6 @@ export async function home() {
       el('div', { class: 'sub', textContent: requests[0].instructions || 'Tap to log a sighting here.' }))
     : null;
 
-  // Passport strip
-  const pass = summarise(ledger);
   const passportStrip = el('a', { class: 'passport-strip', href: '#/passport' },
     el('div', {},
       el('strong', { textContent: profile ? `${pass.points} pts` : 'Your impact passport' }),
@@ -250,12 +299,17 @@ export async function home() {
           ? `${pass.streakWeeks} week${pass.streakWeeks === 1 ? '' : 's'} running · Next: ${pass.nextGoal}`
           : 'Log litter, wildlife, clean exits & events in one place',
       })),
-    el('span', { style: 'color:var(--sea);font-weight:500', textContent: '>' }));
+    el('span', { class: 'chev', 'aria-hidden': 'true', textContent: CHEVRON }));
 
-  render(el('div', {}, siteStrip, reqBanner, areaRanked.length ? cleanHereSection : null, el('a', { class: 'site-link', href: '#/site/' + activeSite.slug, textContent: cleanExits ? `${cleanExits} Clean Exit${cleanExits === 1 ? '' : 's'} at ${activeSite.name_en} this month. See everything logged >` : `Be the first Clean Exit at ${activeSite.name_en} this month. See what is logged >` }), placesSection(profile ? pass.points : 0), helpBanner(), passportStrip));
+  dataSlot.replaceChildren(...[
+    reqBanner,
+    cleanHereSection,
+    el('a', { class: 'site-link', href: '#/site/' + activeSite.slug, textContent: cleanExits ? `${cleanExits} Clean Exit${cleanExits === 1 ? '' : 's'} at ${activeSite.name_en} this month. See everything logged ${CHEVRON}` : `Be the first Clean Exit at ${activeSite.name_en} this month. See what is logged ${CHEVRON}` }),
+  ].filter(Boolean));
+  root.append(passportStrip);
 
   silentGpsUpgrade(near => {
-    if (near && location.hash === '#/') home();
+    if (near && (!location.hash || location.hash === '#/')) home();
   });
 }
 
@@ -345,7 +399,8 @@ export async function publicMap() {
 
   const csvBtn = el('button', {
     class: 'top-pill',
-    textContent: 'CC BY CSV',
+    textContent: 'Download data',
+    'aria-label': 'Download open data (CSV, CC BY 4.0)',
     onclick: () => openExportSheet({ rows: pub, exact: false, siteNames: siteNameById }),
   });
   setTopbar({ title: 'Map', right: csvBtn });
@@ -358,7 +413,14 @@ export async function publicMap() {
   const meBtn = el('button', { class: 'btn btn-outline btn-sm', textContent: 'Near me' });
 
   const inatSlot = el('div', {});
-  render(el('div', {}, chips, mapNode, el('div', { class: 'map-tools' }, meBtn, gpsLine), inatSlot, cardSlot));
+  const legendItem = (color, text, cls = '') => el('li', {}, el('span', { class: 'legend-dot ' + cls, style: cls ? '' : 'background:' + color }), el('span', { textContent: text }));
+  const legend = el('ul', { class: 'map-legend', 'aria-label': 'Map key' },
+    legendItem(COLORS.litter, 'Litter'),
+    legendItem(COLORS.sighting, 'Wildlife'),
+    legendItem(COLORS.inat, 'iNaturalist'),
+    legendItem(WASTE_KINDS.bin.color, 'Bins'),
+    legendItem('', 'Site area', 'legend-ring'));
+  render(el('div', {}, chips, legend, mapNode, el('div', { class: 'map-tools' }, meBtn, gpsLine), inatSlot, cardSlot));
 
   // "Open on map" from a place card: #/map?lat=..&lng=..&place=slug
   const q = new URLSearchParams((location.hash.split('?')[1]) || '');
@@ -437,7 +499,7 @@ export async function publicMap() {
         say(friendlyError(e));
       }
     } catch (e) {
-      if (!quiet) say(e.message);
+      if (!quiet) explainLocation(e, 'Bins and records near you need your location.');
     } finally {
       if (undo) undo();
     }
@@ -543,7 +605,7 @@ export async function add() {
   const [sites, trip] = await Promise.all([D.siteList().catch(() => []), D.openTrip().catch(() => null)]);
   const activeSite = sites.find(s => s.slug === state.siteSlug) || sites[0];
 
-  const gpsBadge = el('span', { class: 'gps-badge', textContent: state.lastFix ? `GPS ±${Math.round(state.lastFix.accuracy)} m` : 'GPS on save' });
+  const gpsBadge = el('span', { class: 'gps-badge', textContent: state.lastFix ? `GPS ±${Math.round(state.lastFix.accuracy)} m` : 'Location added on save' });
   setTopbar({ title: 'Add a record', back: '#/', right: gpsBadge });
 
   const viewfinder = el('button', { class: 'viewfinder', type: 'button' },
@@ -569,6 +631,7 @@ export async function add() {
     b.onclick = () => {
       litterType = v;
       litterChips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      refreshSave();
     };
     return b;
   }));
@@ -587,6 +650,7 @@ export async function add() {
     b.onclick = () => {
       taxonGroup = v;
       groupChips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      refreshSave();
     };
     return b;
   }));
@@ -602,15 +666,18 @@ export async function add() {
     litterSection.hidden = kind === 'sighting';
     wildSection.hidden = kind === 'litter';
   };
+  const setKind = v => {
+    kind = v;
+    state.lastKind = v;
+    localStorage.setItem('dhafra:kind', v);
+    kindBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.kind === v)));
+    syncSections();
+    refreshSave();
+  };
   [['litter', 'Litter'], ['sighting', 'Wildlife'], ['both', 'Both']].forEach(([v, t]) => {
     const b = el('button', { type: 'button', textContent: t, 'aria-pressed': String(v === kind) });
-    b.onclick = () => {
-      kind = v;
-      state.lastKind = v;
-      localStorage.setItem('dhafra:kind', v);
-      kindBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      syncSections();
-    };
+    b.dataset.kind = v;
+    b.onclick = () => setKind(v);
     kindBox.append(b);
   });
   syncSections();
@@ -619,6 +686,9 @@ export async function add() {
     const p = await takePhoto('Photograph what you found');
     if (!p) return;
     photo = p;
+    aiSuggestion = null;
+    aiAccepted = false;
+    refreshSave();
     viewfinder.replaceChildren(
       el('img', { src: p.url, alt: 'Captured preview' }),
       el('span', { class: 'retake-pill', textContent: 'Retake' }));
@@ -628,6 +698,7 @@ export async function add() {
       aiSlot.textContent = navigator.onLine === false ? 'No signal, so no AI suggestion. Pick manually below.' : 'Checking photo with AI…';
       const sug = navigator.onLine === false ? null : await D.askAiSuggestion(p, kind);
       aiSuggestion = sug;
+      refreshSave();
       if (!sug) {
         aiSlot.textContent = 'No AI suggestion available. Pick manually below.';
       } else if (sug.person_visible) {
@@ -640,6 +711,11 @@ export async function add() {
           textContent: `Use AI guess: ${sug.label}`,
           onclick: () => {
             aiAccepted = true;
+            // Switch the tab to match the guess, so the saved kind is what the person accepted.
+            const hasL = !!sug.litter_type, hasW = !!sug.taxon_group;
+            if (hasL && hasW && kind !== 'both') setKind('both');
+            else if (hasL && !hasW && kind === 'sighting') setKind('litter');
+            else if (hasW && !hasL && kind === 'litter') setKind('sighting');
             if (sug.litter_type) {
               litterType = sug.litter_type;
               litterChips.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(LITTER[i][0] === litterType)));
@@ -649,6 +725,7 @@ export async function add() {
               groupChips.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(GROUPS[i][0] === taxonGroup)));
             }
             if (sug.species_common) species.value = sug.species_common;
+            refreshSave();
             say('Applied AI suggestion.');
           },
         });
@@ -659,8 +736,25 @@ export async function add() {
     }
   };
 
-  const saveBtn = el('button', { class: 'btn btn-primary', textContent: `Save to ${activeSite?.name_en || 'site'}` });
+  // Saving uses live GPS, never the selected site, so the label says so (eval, Dec 19, 2026).
+  const saveBtn = el('button', { class: 'btn btn-primary', textContent: 'Save record at my location', disabled: true });
+  const saveReason = el('p', { class: 'save-reason', role: 'status' });
+  function missingStep() {
+    if (!photo) return 'Take a live photo to save.';
+    if (aiSuggestion?.person_visible) return 'A person or plate may be visible. Retake the photo to save.';
+    if ((kind === 'litter' || kind === 'both') && !litterType) return 'Pick the kind of litter to save.';
+    if ((kind === 'sighting' || kind === 'both') && !taxonGroup) return 'Pick the kind of animal or plant to save.';
+    return '';
+  }
+  function refreshSave() {
+    const why = missingStep();
+    saveBtn.disabled = !!why;
+    saveReason.textContent = why;
+    saveReason.hidden = !why;
+  }
   saveBtn.onclick = async () => {
+    const why = missingStep();
+    if (why) return say(why);
     if (!photo) return say('Take a live photo first.');
     if ((kind === 'litter' || kind === 'both') && !litterType) return say('Pick the kind of litter.');
     if ((kind === 'sighting' || kind === 'both') && !taxonGroup) return say('Pick the kind of animal or plant.');
@@ -757,7 +851,8 @@ export async function add() {
       litterSection,
       wildSection,
       aiSlot),
-    el('div', { class: 'actions' }, saveBtn)));
+    el('div', { class: 'actions' }, saveReason, saveBtn)));
+  refreshSave();
 }
 
 // ---------- Start (#/start) ----------
@@ -793,7 +888,16 @@ export async function start(next = '#/') {
 export async function checkin(slug) {
   if (!configured()) return notReady();
   setActiveSiteSlug(slug);
-  const sum = await D.siteSummary(slug).catch(() => null);
+  const [sum, openTrip] = await Promise.all([
+    D.siteSummary(slug).catch(() => null),
+    D.openTrip().catch(() => null),
+  ]);
+  // One open trip at a time: send people to their Clean Exit instead of a second check-in.
+  if (openTrip) {
+    say('You already have an open trip. Do its Clean Exit first.');
+    location.replace('#/checkout');
+    return;
+  }
   if (!sum) {
     setTopbar({ title: 'Check in', back: '#/' });
     return render(el('div', { class: 'empty', textContent: 'Site not found.' }));
@@ -809,7 +913,32 @@ export async function checkin(slug) {
     }));
 
   const btn = el('button', { class: 'btn btn-primary', textContent: 'Take the before photo' });
+  let running = false;
+  // Keep the photo and fix after a failed send, so Retry does not reopen the camera.
+  let pending = null;
+  async function submitCheckIn() {
+    const { fix, photo } = pending;
+    const undo = busy(btn, 'Checking in…');
+    try {
+      await D.checkIn({ siteId: sum.site.id, groupSize: size, fix, photo });
+      pending = null;
+      say('Checked in. Do your Clean Exit with an after photo when you leave.');
+      window.dispatchEvent(new Event('app:refresh'));
+      go('#/');
+    } catch (e) {
+      undo();
+      say(friendlyError(e));
+      btn.textContent = 'Retry check-in (photo kept)';
+    }
+  }
   btn.onclick = async () => {
+    if (running) return;
+    running = true;
+    btn.disabled = true;
+    try { await startCheckIn(); } finally { running = false; btn.disabled = false; }
+  };
+  async function startCheckIn() {
+    if (pending) return submitCheckIn();
     const contributor = await ensureContributor();
     if (!contributor) return;
     // Check presence before the photo, so nobody takes a picture only to be refused.
@@ -822,27 +951,19 @@ export async function checkin(slug) {
       return;
     }
     // Visitor spots show a rounded (about 1 km) centre to the public, so the database checks the exact one instead.
-    const distM = window.distanceKm(fix, sum.site) * 1000;
+    const distM = typeof window.distanceKm === 'function' ? window.distanceKm(fix, sum.site) * 1000 : 0;
     if (sum.site.kind !== 'other' && distM > (sum.site.radius_m || 500) + Math.min(fix.accuracy, 100)) {
       const km = distM >= 1000 ? `${(distM / 1000).toFixed(1)} km` : `${Math.round(distM)} m`;
       say(`You are ${km} from ${sum.site.name_en}. Tap again to check in where you are instead.`);
       btn.textContent = 'Check in where you are';
-      btn.onclick = () => checkInWhereYouAre(btn);
+      btn.onclick = () => { if (!btn.disabled) checkInWhereYouAre(btn); };
       return;
     }
     const photo = await takePhoto('Photograph your pitch before you settle in');
     if (!photo) return;
-    const undo = busy(btn, 'Checking in…');
-    try {
-      await D.checkIn({ siteId: sum.site.id, groupSize: size, fix, photo });
-      say('Checked in. Do your Clean Exit with an after photo when you leave.');
-      window.dispatchEvent(new Event('app:refresh'));
-      go('#/');
-    } catch (e) {
-      undo();
-      say(friendlyError(e));
-    }
-  };
+    pending = { fix, photo };
+    return submitCheckIn();
+  }
 
   render(el('div', {},
     el('div', { class: 'pad stack' },
@@ -880,24 +1001,40 @@ export async function checkout() {
   choice.append(yesBtn, noBtn);
 
   const btn = el('button', { class: 'btn btn-primary', textContent: 'Take the after photo' });
-  btn.onclick = async () => {
-    if (leftLitter === null) return say('Answer whether the pitch is clear of litter first.');
-    // Location first, so nobody photographs a pitch they are not at.
-    let fix;
-    try { fix = await getFixPrimed({ timeoutMs: 8000 }); }
-    catch (e) { return explainLocation(e, 'Your Clean Exit works only at your pitch.'); }
-    const photo = await takePhoto('Photograph the same view as your before photo');
-    if (!photo) return;
+  let running = false;
+  let pending = null; // photo + fix kept after a failed send, so Retry skips the camera
+  async function submitCheckOut() {
+    const { fix, photo } = pending;
     const undo = busy(btn, 'Checking rules…');
     try {
       const done = await D.checkOut({ tripId: trip.id, fix, photo, leftLitter });
+      pending = null;
       const pts = await D.tripLedgerPoints(done.id).catch(() => 0);
       showResult(done, before, photo.url, pts);
       window.dispatchEvent(new Event('app:refresh'));
     } catch (e) {
       undo();
       say(friendlyError(e));
+      btn.textContent = 'Retry Clean Exit (photo kept)';
     }
+  }
+  async function startCheckOut() {
+    if (leftLitter === null) return say('Answer whether the pitch is clear of litter first.');
+    if (pending) return submitCheckOut();
+    // Location first, so nobody photographs a pitch they are not at.
+    let fix;
+    try { fix = await getFixPrimed({ timeoutMs: 8000 }); }
+    catch (e) { return explainLocation(e, 'Your Clean Exit works only at your pitch.'); }
+    const photo = await takePhoto('Photograph the same view as your before photo');
+    if (!photo) return;
+    pending = { fix, photo };
+    return submitCheckOut();
+  }
+  btn.onclick = async () => {
+    if (running) return;
+    running = true;
+    btn.disabled = true;
+    try { await startCheckOut(); } finally { running = false; if (btn.isConnected) btn.disabled = false; }
   };
 
   render(el('div', {},
@@ -921,7 +1058,7 @@ function showResult(trip, beforeUrl, afterUrl, ledgerPts) {
     : short
       ? 'Saved. No points this time: stay at least 2 minutes between your before and after photos to earn points.'
       : trip.result === 'needs_check'
-        ? 'Saved. Points are added once a person checks the photos.'
+        ? 'Saved. No points yet: the automatic checks could not confirm this Clean Exit.'
         : 'Saved. No points for this Clean Exit.';
 
   render(el('div', {},
@@ -944,7 +1081,7 @@ function showResult(trip, beforeUrl, afterUrl, ledgerPts) {
       el('div', {}, el('strong', { textContent: 'Not checked: ' }), el('span', { textContent: 'whether litter is visible in the photo.' }))),
     el('div', { class: 'actions' },
       el('a', { class: 'btn btn-primary', href: '#/passport', textContent: 'Open my passport' }),
-      el('a', { class: 'btn btn-quiet', href: '#/', textContent: 'Back to site dashboard' }))));
+      el('a', { class: 'btn btn-quiet', href: '#/', textContent: 'Back to Home' }))));
 }
 
 // ---------- 7. Impact Passport (#/passport) ----------
@@ -979,7 +1116,7 @@ function leaderboardSection(profile) {
   load();
   return el('section', {},
     el('div', { class: 'section-hd' }, el('h2', { textContent: 'This week\'s top 10' })),
-    el('p', { class: 'sub', style: 'padding:0 16px 6px', textContent: 'Resets every Monday. Only nicknames are shown, never where you were.' }),
+    el('p', { class: 'sub', style: 'padding:0 16px 6px', textContent: 'Pilot board, resets every Monday. Only nicknames are shown, never where you were.' }),
     list,
     profile ? el('label', { class: 'check', style: 'padding:6px 16px 12px' }, optIn, el('span', { textContent: 'Show my nickname on the leaderboard' })) : null);
 }
@@ -989,13 +1126,14 @@ export async function passport() {
   const p = await D.profile().catch(() => null);
 
   if (!p) {
-    setTopbar({ title: 'Passport', right: el('a', { class: 'top-link', href: '#/signin', textContent: 'Researcher ->' }) });
-    return render(el('div', { class: 'pad stack' },
-      el('h1', { textContent: 'Your impact passport' }),
-      el('p', { class: 'sub', textContent: 'Every litter report, wildlife sighting, clean exit and event check-in writes to one verifiable ledger.' }),
-      el('div', { class: 'actions', style: 'padding-left:0;padding-right:0' },
-        el('a', { class: 'btn btn-primary', href: '#/start?next=%23%2Fpassport', textContent: 'Start my passport' }),
-        el('a', { class: 'btn btn-outline', href: '#/signin', textContent: 'Researcher sign-in' })),
+    setTopbar({ title: 'Passport' });
+    return render(el('div', {},
+      el('div', { class: 'pad stack' },
+        el('h1', { textContent: 'Your impact passport' }),
+        el('p', { class: 'sub', textContent: 'Every litter report, wildlife sighting, clean exit and event check-in writes to one verifiable ledger.' }),
+        el('div', { class: 'actions', style: 'padding-left:0;padding-right:0' },
+          el('a', { class: 'btn btn-primary', href: '#/start?next=%23%2Fpassport', textContent: 'Start my passport' }),
+          el('a', { class: 'btn btn-outline', href: '#/signin', textContent: 'Researcher sign-in' }))),
       leaderboardSection(null)));
   }
 
@@ -1003,8 +1141,8 @@ export async function passport() {
   setTopbar({
     title: 'Passport',
     right: isRes
-      ? el('a', { class: 'role-pill is-research', href: '#/research', textContent: 'Open Research ->' })
-      : el('a', { class: 'top-link', href: '#/signin', textContent: 'Researcher ->' }),
+      ? el('a', { class: 'role-pill is-research', href: '#/research', textContent: 'Open Research →' })
+      : el('a', { class: 'top-link', href: '#/signin', textContent: 'Researcher →' }),
   });
 
   const [ledger, drafts] = await Promise.all([D.myLedger().catch(() => []), D.draftCount().catch(() => 0)]);

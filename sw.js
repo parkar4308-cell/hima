@@ -1,11 +1,11 @@
 // Offline shell + Leaflet + Google Fonts cache; Supabase API and Storage calls stay network-only.
 // Bump CACHE whenever a shell file changes. Keep the ?v= query in step with index.html.
-const CACHE = 'hima-v18';
+const CACHE = 'hima-v19';
 const SHELL = [
   './',
   'index.html',
   'css/app.css',
-  'css/app.css?v=12',
+  'css/app.css?v=13',
   'rank.js',
   'js/main.js',
   'js/views.js',

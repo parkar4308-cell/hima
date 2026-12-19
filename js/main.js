@@ -67,6 +67,25 @@ window.addEventListener('online', async () => {
   const n = await D.retryDrafts().catch(() => 0);
   if (n) say(`${n} saved record${n > 1 ? 's' : ''} sent.`);
 });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// First visit: assets load before the service worker controls the page, so fetch them once more
+// through it to fill the offline cache (logic eval, Dec 19, 2026).
+function warmOfflineCache() {
+  try {
+    const seen = new Set();
+    performance.getEntriesByType('resource').forEach(r => {
+      let u;
+      try { u = new URL(r.name); } catch { return; }
+      if (u.origin !== location.origin && u.hostname !== 'cdn.jsdelivr.net') return;
+      if (seen.has(u.href)) return;
+      seen.add(u.href);
+      fetch(u.href, { credentials: 'same-origin' }).catch(() => {});
+    });
+  } catch { /* old browsers */ }
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (navigator.serviceWorker.controller) setTimeout(warmOfflineCache, 3000);
+  else navigator.serviceWorker.addEventListener('controllerchange', warmOfflineCache, { once: true });
+}
 route();
 D.retryDrafts().then(n => { if (n) say(`${n} saved record${n > 1 ? 's' : ''} sent.`); }).catch(() => {});
