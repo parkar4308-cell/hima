@@ -174,7 +174,7 @@ function placesSection(points = 0) {
   });
   return el('section', {},
     el('div', { class: 'section-hd' }, el('h2', { textContent: 'Places to go' })),
-    el('p', { class: 'sub', style: 'padding:0 16px', textContent: `Al Dhafra camping spots and trails first. Hidden gems unlock at ${GEM_UNLOCK_POINTS} points. Closed, banned and dangerous places are left out.` }),
+    el('p', { class: 'sub', style: 'padding:0 16px', textContent: `Nearest first when location is on, otherwise Al Dhafra first. Hidden gems unlock at ${GEM_UNLOCK_POINTS} points. Closed, banned and dangerous places are left out.` }),
     chips,
     row);
 }

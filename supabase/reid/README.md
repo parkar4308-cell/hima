@@ -1,5 +1,5 @@
 ---
-title: Dhafra Watch Animal Re-ID
+title: Hima Animal Re-ID
 emoji: 🐢
 colorFrom: teal
 colorTo: green
@@ -7,7 +7,7 @@ sdk: docker
 app_port: 7860
 ---
 
-# Dhafra Watch — Individual Animal Re-ID (`BVRA/MegaDescriptor-L-384`)
+# Hima: Individual Animal Re-ID (`BVRA/MegaDescriptor-L-384`)
 
 Computes 1536-dimensional embeddings for **individual wildlife re-identification** (turtle facial scutes, dugong markings, coastal birds) stored in Supabase `pgvector` and matched via `match_individual_animal()`.
 

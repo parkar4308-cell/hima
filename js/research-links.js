@@ -1,5 +1,5 @@
 // "Help research": open, community-driven research people in the UAE can join.
-// Hand-picked from research_notes/Citizen science initiatives for Dhafra Watch (Dec 14, 2026).
+// Hand-picked from the citizen science research notes for Hima (Dec 14, 2026).
 // The app only links out: it never creates accounts, holds tokens or submits for anyone.
 
 export const UAE_PLACE = 7359;          // iNaturalist: United Arab Emirates

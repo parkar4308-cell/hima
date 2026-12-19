@@ -40,7 +40,13 @@
       "season": "Oct-Apr",
       "note": "Date palms, Rub al Khali edge",
       "source": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi",
-      "gem": true
+      "gem": true,
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Liwa_Oasis_-_panoramio_%281%29.jpg/960px-Liwa_Oasis_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(1).jpg",
+        "author": "Xiaotong Gao",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "al-dhafra-beach",
@@ -215,7 +221,13 @@
       "facilities": "described as well-equipped",
       "season": "Oct-Apr",
       "note": "Desert",
-      "source": "https://www.khaleejtimes.com/uae/dubai-winter-camping-best-spots-how-to-plan"
+      "source": "https://www.khaleejtimes.com/uae/dubai-winter-camping-best-spots-how-to-plan",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Al_Aweer_-_United_Arab_Emirates_-_panoramio_%2825%29.jpg/960px-Al_Aweer_-_United_Arab_Emirates_-_panoramio_%2825%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Al_Aweer_-_United_Arab_Emirates_-_panoramio_(25).jpg",
+        "author": "Rizwan Ullah Wazir",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "jebel-ali-beach",
@@ -232,13 +244,7 @@
       "facilities": "none documented",
       "season": "Oct-Apr",
       "note": "Public beach",
-      "source": "https://www.khaleejtimes.com/uae/dubai-winter-camping-best-spots-how-to-plan",
-      "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Palm_Jebel_Ali_001.jpg/960px-Palm_Jebel_Ali_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:Palm_Jebel_Ali_001.jpg",
-        "author": "Nepenthes",
-        "license": "CC BY-SA 3.0"
-      }
+      "source": "https://www.khaleejtimes.com/uae/dubai-winter-camping-best-spots-how-to-plan"
     },
     {
       "slug": "hatta",
@@ -319,13 +325,7 @@
       "season": "Oct-Apr",
       "note": "Rock formations",
       "source": "https://gulfnews.com/living-in-uae/ask-us/uae-camping-rules-explained-permits-fines-and-safety-guidelines-1.500328760",
-      "gem": true,
-      "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sharjah_-_United_Arab_Emirates_-_panoramio_%286%29.jpg/960px-Sharjah_-_United_Arab_Emirates_-_panoramio_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:Sharjah_-_United_Arab_Emirates_-_panoramio_(6).jpg",
-        "author": "ykeiko",
-        "license": "CC BY-SA 3.0"
-      }
+      "gem": true
     },
     {
       "slug": "rak-beaches",
@@ -342,12 +342,18 @@
       "facilities": "none documented",
       "season": "Oct-Apr",
       "note": "Mangroves, Al Dhait park",
-      "source": "https://en.wikipedia.org/wiki/Ras_Al_Khaimah"
+      "source": "https://en.wikipedia.org/wiki/Ras_Al_Khaimah",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Khuzam_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio.jpg/960px-Khuzam_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Khuzam_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio.jpg",
+        "author": "Bin Al Stroker",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "sir-bani-yas-nature-walks",
       "name": "Sir Bani Yas nature walks",
-      "emirate": "Abu Dhabi (Al Dhafra)",
+      "emirate": "Abu Dhabi",
       "kind": "trail",
       "terrain": "trail",
       "lat": 24.3333,
@@ -371,7 +377,7 @@
     {
       "slug": "jebel-hafeet-hike",
       "name": "Jebel Hafeet hike",
-      "emirate": "Abu Dhabi (Al Ain)",
+      "emirate": "Abu Dhabi",
       "kind": "trail",
       "terrain": "mountain",
       "lat": 24.0586,
@@ -384,13 +390,7 @@
       "facilities": "Green Mubazzarah park at base",
       "season": "Oct-Apr (inferred)",
       "note": "Jebel Hafeet Desert Park, protected 2018; UNESCO Al Ain sites",
-      "source": "https://en.wikipedia.org/wiki/Jebel_Hafeet",
-      "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/LimeStone_Formation_At_the_Top_Of_Jebel_Hafeet_By_Eng._Fadi_Fayyadh_Al_Toubeh_-_panoramio.jpg/960px-LimeStone_Formation_At_the_Top_Of_Jebel_Hafeet_By_Eng._Fadi_Fayyadh_Al_Toubeh_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:LimeStone_Formation_At_the_Top_Of_Jebel_Hafeet_By_Eng._Fadi_Fayyadh_Al_Toubeh_-_panoramio.jpg",
-        "author": "Fadi Fayad Al Taoba",
-        "license": "CC BY 3.0"
-      }
+      "source": "https://en.wikipedia.org/wiki/Jebel_Hafeet"
     },
     {
       "slug": "jais-upper-shepherd-walk",
@@ -408,7 +408,13 @@
       "facilities": "Explorers Camp, rest areas",
       "season": "Oct-Apr",
       "note": "Jebel Jais mountains",
-      "source": "https://visitjebeljais.com/jais-hiking"
+      "source": "https://visitjebeljais.com/jais-hiking",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Jebel_Jais_Mountain.jpg/960px-Jebel_Jais_Mountain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jebel_Jais_Mountain.jpg",
+        "author": "P Sinclair",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "jais-wadi-loop",
@@ -426,7 +432,13 @@
       "facilities": "Explorers Camp",
       "season": "Oct-Apr",
       "note": "Waterfall scenery",
-      "source": "https://visitjebeljais.com/jais-hiking"
+      "source": "https://visitjebeljais.com/jais-hiking",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Jais_Mountains.jpg/960px-Jais_Mountains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jais_Mountains.jpg",
+        "author": "Zanisj",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "jais-hidden-oasis-walk",
@@ -444,7 +456,13 @@
       "facilities": "Explorers Camp",
       "season": "Oct-Apr",
       "note": "Mountain wadi",
-      "source": "https://visitjebeljais.com/jais-hiking"
+      "source": "https://visitjebeljais.com/jais-hiking",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Jais_Mountain_%28Jebel_Jais%29.jpg/960px-Jais_Mountain_%28Jebel_Jais%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jais_Mountain_(Jebel_Jais).jpg",
+        "author": "Carole Marxer",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "jais-hidden-oasis-loop",
@@ -546,13 +564,7 @@
       "facilities": "none stated",
       "season": "Oct-Apr",
       "note": "Rock formations, sulfur pools",
-      "source": "https://visitrasalkhaimah.com/blog/top-hiking-trails-with-kids-in-uae",
-      "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Near_precipice_in_the_rocks_%28where_2_nd_Burj_al_arab_will_built%29._-_panoramio.jpg/960px-Near_precipice_in_the_rocks_%28where_2_nd_Burj_al_arab_will_built%29._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:Near_precipice_in_the_rocks_(where_2_nd_Burj_al_arab_will_built)._-_panoramio.jpg",
-        "author": "Sergey Kutuzov",
-        "license": "CC BY 3.0"
-      }
+      "source": "https://visitrasalkhaimah.com/blog/top-hiking-trails-with-kids-in-uae"
     },
     {
       "slug": "al-rabi-mountain",
@@ -570,13 +582,7 @@
       "facilities": "Parking near Al Rabi Tower",
       "season": "Oct-Apr",
       "note": "Khor Fakkan hills",
-      "source": "https://visitrasalkhaimah.com/blog/top-hiking-trails-with-kids-in-uae",
-      "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio_%281%29.jpg/960px-Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio_(1).jpg",
-        "author": "Rizwan Ullah Wazir",
-        "license": "CC BY 3.0"
-      }
+      "source": "https://visitrasalkhaimah.com/blog/top-hiking-trails-with-kids-in-uae"
     },
     {
       "slug": "hatta-trail-network",
@@ -596,10 +602,10 @@
       "note": "Hajar mountains",
       "source": "https://www.visithatta.com/en/play/hiking",
       "photo": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Hatta001.jpg/960px-Hatta001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:Hatta001.jpg",
-        "author": "Nepenthes",
-        "license": "CC BY-SA 3.0"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Hatta_Mountain_Reserve_10.12.23.jpg/960px-Hatta_Mountain_Reserve_10.12.23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Hatta_Mountain_Reserve_10.12.23.jpg",
+        "author": "GMarcury",
+        "license": "CC BY-SA 4.0"
       }
     },
     {
@@ -617,7 +623,13 @@
       "facilities": "Boardwalk, guided kayak tours (sunrise/sunset/night), parking",
       "season": "Oct-Apr best",
       "note": "Most popular activity is mangrove kayaking; boardwalk walk through mangroves",
-      "source": "https://visitabudhabi.ae/en/where-to-go/parks-and-zoos/jubail-mangrove-park"
+      "source": "https://visitabudhabi.ae/en/where-to-go/parks-and-zoos/jubail-mangrove-park",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Jubail_Mangrove_Park_Abu_Dhabi_-_United_Arab_Emirates_Travelvlogus_Travel_To_The_World.jpg/960px-Jubail_Mangrove_Park_Abu_Dhabi_-_United_Arab_Emirates_Travelvlogus_Travel_To_The_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jubail_Mangrove_Park_Abu_Dhabi_-_United_Arab_Emirates_Travelvlogus_Travel_To_The_World.jpg",
+        "author": "Travelvlogus",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "mangrove-national-park-eastern-mangroves",
@@ -634,7 +646,13 @@
       "facilities": "Marina parking, promenade, kayak and SUP rentals",
       "season": "Oct-Apr best",
       "note": "Under 15 min from downtown; guided 2-hour kayak tours, no experience needed",
-      "source": "https://visitabudhabi.ae/en/where-to-go/parks-and-zoos/mangrove-national-park"
+      "source": "https://visitabudhabi.ae/en/where-to-go/parks-and-zoos/mangrove-national-park",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/White_Mangrove_Roots_Mangroves_Abu_Dhabi_2024.jpg/960px-White_Mangrove_Roots_Mangroves_Abu_Dhabi_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:White_Mangrove_Roots_Mangroves_Abu_Dhabi_2024.jpg",
+        "author": "Sobiarahim",
+        "license": "CC BY 4.0"
+      }
     },
     {
       "slug": "saadiyat-public-beach",
@@ -651,7 +669,13 @@
       "facilities": "Basic amenities, boardwalk; small entry fee reported",
       "season": "Year-round; turtle nesting about Mar-Jul",
       "note": "Boardwalk protects coastal vegetation where critically endangered hawksbills nest",
-      "source": "https://visitabudhabi.ae/en/where-to-go/beaches/saadiyat-beach"
+      "source": "https://visitabudhabi.ae/en/where-to-go/beaches/saadiyat-beach",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/20190516_184744_Abu_Dhabi_beach_at_sunset.jpg/960px-20190516_184744_Abu_Dhabi_beach_at_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:20190516_184744_Abu_Dhabi_beach_at_sunset.jpg",
+        "author": "Carocats",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "al-wathba-wetland-reserve",
@@ -668,7 +692,13 @@
       "facilities": "Trails and bird hides (when open)",
       "season": "Opens in winter; closes for flamingo breeding",
       "note": "Flamingo breeding site, 1,270 pairs in 2023-24; check EAD for 2026-27 opening",
-      "source": "https://ead.gov.ae/en/Experience-Green-Abu-Dhabi/Places-To-Go/Al-Wathba-Wetland-Reserve"
+      "source": "https://ead.gov.ae/en/Experience-Green-Abu-Dhabi/Places-To-Go/Al-Wathba-Wetland-Reserve",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Wetland_Reserve_and_Flamingoes_-_panoramio.jpg/960px-Wetland_Reserve_and_Flamingoes_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Wetland_Reserve_and_Flamingoes_-_panoramio.jpg",
+        "author": "Xiaotong Gao",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "jebel-hafit-desert-park",
@@ -685,7 +715,13 @@
       "facilities": "Serviced tents, domes, bubble tents, guided hikes, bikes, camels",
       "season": "Oct-Apr",
       "note": "9 km stretch at the mountain base; guided hikes to ancient Hafit tombs",
-      "source": "https://visitabudhabi.ae/en/where-to-go/adventure-and-theme-parks/jebel-hafit-desert-park"
+      "source": "https://visitabudhabi.ae/en/where-to-go/adventure-and-theme-parks/jebel-hafit-desert-park",
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/View_from_Jebal_Al_Hafeit_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "page": "https://commons.wikimedia.org/wiki/File:View_from_Jebal_Al_Hafeit_-_panoramio.jpg",
+        "author": "pj soans",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "green-mubazzarah",
@@ -702,7 +738,13 @@
       "facilities": "Public park, hot springs, streams, chalets (Danat)",
       "season": "Oct-Apr best",
       "note": "Landscaped park with hot springs at the foot of Jebel Hafit",
-      "source": "https://visitabudhabi.ae/en/plan-your-trip/where-to-stay/green-mubazzarah-chalets"
+      "source": "https://visitabudhabi.ae/en/plan-your-trip/where-to-stay/green-mubazzarah-chalets",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Jabalul_Afeeth%2C_UAE%2C_sunset.jpg/960px-Jabalul_Afeeth%2C_UAE%2C_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jabalul_Afeeth,_UAE,_sunset.jpg",
+        "author": "niyas185",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "al-ain-oasis",
@@ -719,7 +761,13 @@
       "facilities": "Shaded paths, Eco-Centre, bike and buggy rental (paid)",
       "season": "Year-round; shade helps in summer",
       "note": "UNESCO site (2011); date palms watered by an ancient gravity-fed falaj",
-      "source": "https://visitabudhabi.ae/en/what-to-see/iconic-landmarks/al-ain-oasis"
+      "source": "https://visitabudhabi.ae/en/what-to-see/iconic-landmarks/al-ain-oasis",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Al_Ain_Oasis%2C_Al_Mutawaa_-_Abu_Dhabi_-_United_Arab_Emirates_-_panoramio.jpg/960px-Al_Ain_Oasis%2C_Al_Mutawaa_-_Abu_Dhabi_-_United_Arab_Emirates_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Al_Ain_Oasis,_Al_Mutawaa_-_Abu_Dhabi_-_United_Arab_Emirates_-_panoramio.jpg",
+        "author": "trolvag",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "bab-al-nojoum-hudayriyat",
@@ -736,7 +784,13 @@
       "facilities": "Beach tents, camper vans, villas, pool",
       "season": "Oct-Apr",
       "note": "Commercial beachfront glamping on Hudayriyat; listed by Visit Abu Dhabi",
-      "source": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi"
+      "source": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/10-of-the-best-places-to-camp-in-abu-dhabi",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Hudayriyat_Island.jpg/960px-Hudayriyat_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Hudayriyat_Island.jpg",
+        "author": "Slywire",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "yas-kite-beach-rv",
@@ -770,7 +824,13 @@
       "facilities": "None stated; bring all supplies",
       "season": "Oct-Apr",
       "note": "Remote Al Dhafra shoreline; not an official site, so check before staying",
-      "source": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/abu-dhabi-rv-camping-guide"
+      "source": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/abu-dhabi-rv-camping-guide",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Beach_of_Ras_Qumais_-_panoramio.jpg/960px-Beach_of_Ras_Qumais_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Beach_of_Ras_Qumais_-_panoramio.jpg",
+        "author": "greeeen2008",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "al-sila-beach",
@@ -840,7 +900,13 @@
       "note": "8.3 km yellow recreational track plus 1.4 km orange sports track",
       "source": "https://www.dm.gov.ae/dubai-municipality-sets-up-first-of-its-kind-10km-hiking-trail-in-mushrif-national-park/",
       "length_km": 9.7,
-      "difficulty": "easy-moderate"
+      "difficulty": "easy-moderate",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Mushrif_National_park%2C_Dubai_-_panoramio_%283%29.jpg/960px-Mushrif_National_park%2C_Dubai_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Mushrif_National_park,_Dubai_-_panoramio_(3).jpg",
+        "author": "Jaseem Hamza",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "mushrif-mtb-trails",
@@ -859,7 +925,13 @@
       "note": "DM mostly says 50 km (one release says 20 km); now one continuous route",
       "source": "https://www.dm.gov.ae/new-bridge-opens-at-mushrif-national-park/",
       "length_km": 50,
-      "difficulty": "varies"
+      "difficulty": "varies",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mushrif_Park%2C_Dubai_-_panoramio.jpg/960px-Mushrif_Park%2C_Dubai_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Mushrif_Park,_Dubai_-_panoramio.jpg",
+        "author": "Jaseem Hamza",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "love-lake-al-marmoom",
@@ -893,7 +965,13 @@
       "facilities": "Bird hides and viewing platforms reached by sand tracks (SUV)",
       "season": "Nov-Apr",
       "note": "Largest protected area in Dubai; 19 endangered species and flamingos",
-      "source": "https://www.emirates247.com/uae-guide/al-marmoom-desert-conservation-reserve-dubai-where-to-see-wildlife-lakes-and-camel-races/2103"
+      "source": "https://www.emirates247.com/uae-guide/al-marmoom-desert-conservation-reserve-dubai-where-to-see-wildlife-lakes-and-camel-races/2103",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sunset_at_Al_Qudra_lake_Dubai%2C_UAE.jpg/960px-Sunset_at_Al_Qudra_lake_Dubai%2C_UAE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Al_Qudra_lake_Dubai,_UAE.jpg",
+        "author": "Donzediony",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "al-mamzar-beach-park",
@@ -910,7 +988,13 @@
       "facilities": "Beaches, chalets to book (about AED 150-200), green areas",
       "season": "Year-round; Oct-Apr best",
       "note": "Municipal beach park with chalets; check DM for current fees and hours",
-      "source": "https://gulfnews.com/living-in-uae/ask-us/winter-in-dubai-book-a-chalet-at-al-mamzar-beach-park-for-the-whole-day-for-dh150---all-you-need-to-know-1.1684506195569"
+      "source": "https://gulfnews.com/living-in-uae/ask-us/winter-in-dubai-book-a-chalet-at-al-mamzar-beach-park-for-the-whole-day-for-dh150---all-you-need-to-know-1.1684506195569",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Al_Mamzar_-_Dubai_-_United_Arab_Emirates_-_panoramio_%2828%29.jpg/960px-Al_Mamzar_-_Dubai_-_United_Arab_Emirates_-_panoramio_%2828%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Al_Mamzar_-_Dubai_-_United_Arab_Emirates_-_panoramio_(28).jpg",
+        "author": "Bin Al Stroker",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "hatta-dam",
@@ -927,7 +1011,13 @@
       "facilities": "Kayak, water bike and e-boat rental, viewpoint",
       "season": "Oct-Apr best",
       "note": "Mountain reservoir; kayaking packages near the dam",
-      "source": "https://gulfnews.com/living-in-uae/ask-us/dubai-destinations-13-things-to-do-on-your-hatta-road-trip-1.1671205062042"
+      "source": "https://gulfnews.com/living-in-uae/ask-us/dubai-destinations-13-things-to-do-on-your-hatta-road-trip-1.1671205062042",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/The_other_side_of_Hatta_Dam.jpg/960px-The_other_side_of_Hatta_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:The_other_side_of_Hatta_Dam.jpg",
+        "author": "Tms2007",
+        "license": "CC0"
+      }
     },
     {
       "slug": "leem-lake-hatta",
@@ -944,7 +1034,13 @@
       "facilities": "Kayaking via Hatta Flow 9am-7pm",
       "season": "Oct-Apr best",
       "note": "3-hectare man-made lake in Hatta; day visits only",
-      "source": "https://www.propertyfinder.ae/blog/leem-lake-hatta/"
+      "source": "https://www.propertyfinder.ae/blog/leem-lake-hatta/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hatta_Green_Lake.jpg/960px-Hatta_Green_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Hatta_Green_Lake.jpg",
+        "author": "cafuego",
+        "license": "CC BY-SA 2.0"
+      }
     },
     {
       "slug": "hatta-wadi-hub-campsite",
@@ -961,7 +1057,13 @@
       "facilities": "BBQ areas, 24h security, showers, washrooms, parking",
       "season": "Oct-Apr (some services seasonal)",
       "note": "Official campsite next to the Wadi Hub activity centre and hiking trailheads",
-      "source": "https://www.bayut.com/mybayut/hatta-camping-dubai-guide"
+      "source": "https://www.bayut.com/mybayut/hatta-camping-dubai-guide",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Hatta_Lake_10.12.24.jpg/960px-Hatta_Lake_10.12.24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Hatta_Lake_10.12.24.jpg",
+        "author": "GMarcury",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "rak-wadi-naqab-red-wall",
@@ -999,7 +1101,13 @@
       "note": "15.3 km loop, ~1,390 m gain/loss, up to 12 h; easy to follow",
       "source": "https://visitrasalkhaimah.com/blog/hiking",
       "length_km": 15.3,
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Wadi_Halhal%2C_a_tributary_of_Wadi_Ghalilah.jpg/960px-Wadi_Halhal%2C_a_tributary_of_Wadi_Ghalilah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Wadi_Halhal,_a_tributary_of_Wadi_Ghalilah.jpg",
+        "author": "LukasSimeone",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "jais-samar-trail",
@@ -1018,7 +1126,13 @@
       "note": "6.8 km loop, ~2 h, moderately challenging",
       "source": "https://visitrasalkhaimah.com/blog/hiking",
       "length_km": 6.8,
-      "difficulty": "moderate"
+      "difficulty": "moderate",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Jebel_Jais_rak.jpg/960px-Jebel_Jais_rak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jebel_Jais_rak.jpg",
+        "author": "Sathyasreesrinivasan",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "rak-sheri-village-trail",
@@ -1073,7 +1187,13 @@
       "facilities": "Seven viewing decks, binoculars, cafes",
       "season": "Year-round (cool Oct-Apr)",
       "note": "At ~1,250 m; open daily, later hours Fri-Sat",
-      "source": "https://www.khaleejtimes.com/uae/uae-some-jebel-jais-attractions-reope-december-8-advance-booking-needed"
+      "source": "https://www.khaleejtimes.com/uae/uae-some-jebel-jais-attractions-reope-december-8-advance-booking-needed",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Sunrise_JebelJais_UjjayJayashankar.jpg/960px-Sunrise_JebelJais_UjjayJayashankar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunrise_JebelJais_UjjayJayashankar.jpg",
+        "author": "Ujjay Jayashankar",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "jais-camp-1770",
@@ -1090,7 +1210,13 @@
       "facilities": "Managed mountain camp",
       "season": "Oct-Apr",
       "note": "Billed as the UAE's highest mountain camp, 1,770 m",
-      "source": "https://visitrasalkhaimah.com/discover/activities/camp-1770/"
+      "source": "https://visitrasalkhaimah.com/discover/activities/camp-1770/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Jabal_Jais_Camping.jpg/960px-Jabal_Jais_Camping.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jabal_Jais_Camping.jpg",
+        "author": "Abil Ahamed",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "rak-khatt-springs",
@@ -1124,7 +1250,13 @@
       "facilities": "Tours, kayak hire on Al Qawasim Corniche",
       "season": "Nov-Mar",
       "note": "410 ha coastal wetland; herons, cormorants, flamingos",
-      "source": "https://visitrasalkhaimah.com/blog/mangrove-kayaking-in-ras-al-khaimah-all-you-need-to-know/"
+      "source": "https://visitrasalkhaimah.com/blog/mangrove-kayaking-in-ras-al-khaimah-all-you-need-to-know/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Dafan_Al_Khor_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio_%281%29.jpg/960px-Dafan_Al_Khor_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Dafan_Al_Khor_-_Ras_al_Khaimah_-_United_Arab_Emirates_-_panoramio_(1).jpg",
+        "author": "khairul amin",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "rak-khor-al-muzahmi",
@@ -1175,7 +1307,13 @@
       "facilities": "Guided boat tour ~2.5 h",
       "season": "Oct-Apr",
       "note": "Shallow bay with protective mangroves; pearling heritage",
-      "source": "https://gulfnews.com/amp/story/business%2Ftourism%2Fbeyond-jebel-jais-5-outdoor-adventures-to-try-in-ras-al-khaimah-1.500686412"
+      "source": "https://gulfnews.com/amp/story/business%2Ftourism%2Fbeyond-jebel-jais-5-outdoor-adventures-to-try-in-ras-al-khaimah-1.500686412",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/A_morning_view_near_Suwaidi_Pearl_Farm.jpg/960px-A_morning_view_near_Suwaidi_Pearl_Farm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:A_morning_view_near_Suwaidi_Pearl_Farm.jpg",
+        "author": "Arunkraju0491",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "rak-al-wadi-desert-reserve",
@@ -1209,7 +1347,13 @@
       "facilities": "None; rough 4x4 track",
       "season": "Oct-Apr",
       "note": "Rugged wadi, birdwatching; conditions change after rain",
-      "source": "https://gulfnews.com/amp/story/business%2Ftourism%2Fbeyond-jebel-jais-5-outdoor-adventures-to-try-in-ras-al-khaimah-1.500686412"
+      "source": "https://gulfnews.com/amp/story/business%2Ftourism%2Fbeyond-jebel-jais-5-outdoor-adventures-to-try-in-ras-al-khaimah-1.500686412",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Ras_Al_Khaimah_-_Wadi_Al_Bih.jpg/960px-Ras_Al_Khaimah_-_Wadi_Al_Bih.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Ras_Al_Khaimah_-_Wadi_Al_Bih.jpg",
+        "author": "Skallistei",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "rak-jebel-yibir",
@@ -1226,7 +1370,13 @@
       "facilities": "None",
       "season": "Nov-Feb",
       "note": "Campers' cold-weather alternative to Jais (Khaleej Times)",
-      "source": "https://www.khaleejtimes.com/uae/jebel-jais-temporary-closure-spots-for-campers"
+      "source": "https://www.khaleejtimes.com/uae/jebel-jais-temporary-closure-spots-for-campers",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Jabal_Yibir_-_2.jpg/960px-Jabal_Yibir_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jabal_Yibir_-_2.jpg",
+        "author": "IbrahimKumar",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "uaq-khor-al-beidah-mangroves",
@@ -1243,7 +1393,13 @@
       "facilities": "Guided kayak/SUP tours; free parking; no vendors",
       "season": "Nov-Mar (flamingos in winter)",
       "note": "Large tidal mangrove lagoon; herons, ospreys, flamingos",
-      "source": "https://uaeinform.com/umm-al-quwain/uaq-mangroves"
+      "source": "https://uaeinform.com/umm-al-quwain/uaq-mangroves",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/UAQ_sunset_-_panoramio.jpg/960px-UAQ_sunset_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:UAQ_sunset_-_panoramio.jpg",
+        "author": "pj soans",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "uaq-mangrove-beach-yeefrah",
@@ -1277,7 +1433,13 @@
       "facilities": "None listed",
       "season": "Nov-Mar",
       "note": "Socotra cormorant colony, gazelles, 65 archaeological sites",
-      "source": "https://www.thenationalnews.com/travel/destinations/2021/11/24/exploring-the-uae-10-things-to-do-in-umm-al-quwain"
+      "source": "https://www.thenationalnews.com/travel/destinations/2021/11/24/exploring-the-uae-10-things-to-do-in-umm-al-quwain",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Shoreline_of_Al-Sinniyah_Island.jpg/960px-Shoreline_of_Al-Sinniyah_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Shoreline_of_Al-Sinniyah_Island.jpg",
+        "author": "Florian Kriechbaumer",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "uaq-kite-beach",
@@ -1294,7 +1456,13 @@
       "facilities": "Kitesurf school, kayaks, cabanas, overnight stays",
       "season": "Oct-Apr",
       "note": "Emirate's first certified kitesurfing school",
-      "source": "https://www.thenationalnews.com/travel/destinations/2021/11/24/exploring-the-uae-10-things-to-do-in-umm-al-quwain"
+      "source": "https://www.thenationalnews.com/travel/destinations/2021/11/24/exploring-the-uae-10-things-to-do-in-umm-al-quwain",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Beach_in_Umm_al-Quwain_20140620_1.jpg/960px-Beach_in_Umm_al-Quwain_20140620_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Beach_in_Umm_al-Quwain_20140620_1.jpg",
+        "author": "Sam Nabi from Paris, France",
+        "license": "CC BY-SA 2.0"
+      }
     },
     {
       "slug": "al-luluyah-beach",
@@ -1311,7 +1479,13 @@
       "facilities": "Public beach, parking",
       "season": "Oct-Apr",
       "note": "Quieter long beach north of Khor Fakkan; Ruler ordered extra safety staff here",
-      "source": "https://gulfnews.com/amp/gulfnews/uae/government/inspectors-deployed-at-al-luluya-beach-in-khor-fakkan-1.104642166"
+      "source": "https://gulfnews.com/amp/gulfnews/uae/government/inspectors-deployed-at-al-luluya-beach-in-khor-fakkan-1.104642166",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Khor_Fakkan%2C_%D8%AE%D9%88%D8%B1%D9%81%D9%83%D8%A7%D9%86%2C_The_Gulf_of_Oman_-_panoramio.jpg/960px-Khor_Fakkan%2C_%D8%AE%D9%88%D8%B1%D9%81%D9%83%D8%A7%D9%86%2C_The_Gulf_of_Oman_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Khor_Fakkan,_%D8%AE%D9%88%D8%B1%D9%81%D9%83%D8%A7%D9%86,_The_Gulf_of_Oman_-_panoramio.jpg",
+        "author": "Vesna Middelkoop",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "khor-fakkan-heart-beach",
@@ -1328,7 +1502,13 @@
       "facilities": "None at the cove",
       "season": "Oct-Apr",
       "note": "Secluded cove named for a heart-shaped gap in the headland",
-      "source": "https://www.thenationalnews.com/lifestyle/7-secret-beaches-in-the-uae-from-dibba-to-abu-dhabi-1.760324"
+      "source": "https://www.thenationalnews.com/lifestyle/7-secret-beaches-in-the-uae-from-dibba-to-abu-dhabi-1.760324",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio.jpg/960px-Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio.jpg",
+        "author": "Rizwan Ullah Wazir",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "khor-fakkan-beach",
@@ -1345,7 +1525,13 @@
       "facilities": "Food trucks, play parks, skate park, beach library, fountains",
       "season": "Year-round, best Oct-Apr",
       "note": "Redeveloped 2.5 km corniche; 1635 Portuguese fort at south end",
-      "source": "https://thenationalnews.com/travel/2024/03/26/khor-fakkan-uae-what-to-see-and-do"
+      "source": "https://thenationalnews.com/travel/2024/03/26/khor-fakkan-uae-what-to-see-and-do",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio_%281%29.jpg/960px-Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Khor_Fakkan_Beach_Fujairah_UAE_-_panoramio_(1).jpg",
+        "author": "Rizwan Ullah Wazir",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "al-zubara-beach",
@@ -1413,7 +1599,13 @@
       "facilities": "Toilets, mosque, parking, cafe, mini mart, play parks, kayaks",
       "season": "Oct-Apr",
       "note": "Mountain reservoir with man-made waterfall, palm walk and small fort",
-      "source": "https://www.visitsharjah.com/al-rafisah-dam/"
+      "source": "https://www.visitsharjah.com/al-rafisah-dam/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Al_Rafisah_Dam%2C_Khorfakkan%2C_Sharjah%2C_United_Arab_Emirates.jpg/960px-Al_Rafisah_Dam%2C_Khorfakkan%2C_Sharjah%2C_United_Arab_Emirates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Al_Rafisah_Dam,_Khorfakkan,_Sharjah,_United_Arab_Emirates.jpg",
+        "author": "Rajeev AJ",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "rafisah-suhub-trail",
@@ -1432,7 +1624,13 @@
       "note": "1-1.5 hours one way linking dam and Suhub viewpoint",
       "source": "https://www.visitsharjah.com/al-rafisah-dam/",
       "length_km": 3,
-      "difficulty": "moderate"
+      "difficulty": "moderate",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Mountain_top_near_Al_Rafisah_Dam_in_Khorfakkan.jpg/960px-Mountain_top_near_Al_Rafisah_Dam_in_Khorfakkan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Mountain_top_near_Al_Rafisah_Dam_in_Khorfakkan.jpg",
+        "author": "Richard Moses Y",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "shees-park",
@@ -1449,7 +1647,13 @@
       "facilities": "Walkways, viewing deck, BBQ pits, play area, shaded benches",
       "season": "Oct-Apr",
       "note": "500 m walkways to a deck by a 25 m man-made waterfall",
-      "source": "https://thenationalnews.com/travel/2024/03/26/khor-fakkan-uae-what-to-see-and-do"
+      "source": "https://thenationalnews.com/travel/2024/03/26/khor-fakkan-uae-what-to-see-and-do",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Wadi_Shees_Nature_Trail%2C_Sharjah.jpg/960px-Wadi_Shees_Nature_Trail%2C_Sharjah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Wadi_Shees_Nature_Trail,_Sharjah.jpg",
+        "author": "Altafokz104",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "wadi-shees",
@@ -1466,7 +1670,13 @@
       "facilities": "None stated",
       "season": "Nov-Mar",
       "note": "Rugged valley with old village terraces past Shees Park",
-      "source": "https://gulfnews.com/living-in-uae/ask-us/winter-in-the-uae-11-places-to-visit-in-khorfakkan-1.1701268732373"
+      "source": "https://gulfnews.com/living-in-uae/ask-us/winter-in-the-uae-11-places-to-visit-in-khorfakkan-1.1701268732373",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Wadi_Shis.jpg/960px-Wadi_Shis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Wadi_Shis.jpg",
+        "author": "Alexandermcnabb",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "najd-al-maqsar",
@@ -1500,7 +1710,13 @@
       "facilities": "Mangrove centre, guided kayak and paddleboard tours",
       "season": "Oct-Apr",
       "note": "Northernmost mangroves; collared kingfisher, nesting hawksbill turtles",
-      "source": "https://gulfnews.com/living-in-uae/ask-us/eid-adventures-plan-a-road-trip-to-kalba--all-the-places-you-can-explore-from-hanging-gardens-to-mangroves-1.1712564899019"
+      "source": "https://gulfnews.com/living-in-uae/ask-us/eid-adventures-plan-a-road-trip-to-kalba--all-the-places-you-can-explore-from-hanging-gardens-to-mangroves-1.1712564899019",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mangroves_in_Kalba_Sharjah.jpg/960px-Mangroves_in_Kalba_Sharjah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Mangroves_in_Kalba_Sharjah.jpg",
+        "author": "Missnarjesss",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "kalba-hanging-gardens",
@@ -1551,7 +1767,13 @@
       "facilities": "Restrooms, rubber jogging track, shaded benches",
       "season": "Oct-Apr",
       "note": "Long sandy beach with clear water next to Kalba Corniche Park",
-      "source": "https://gulfnews.com/living-in-uae/ask-us/eid-adventures-plan-a-road-trip-to-kalba--all-the-places-you-can-explore-from-hanging-gardens-to-mangroves-1.1712564899019"
+      "source": "https://gulfnews.com/living-in-uae/ask-us/eid-adventures-plan-a-road-trip-to-kalba--all-the-places-you-can-explore-from-hanging-gardens-to-mangroves-1.1712564899019",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Wonderful_Kalba_Beach_Sharjah.jpg/960px-Wonderful_Kalba_Beach_Sharjah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Wonderful_Kalba_Beach_Sharjah.jpg",
+        "author": "Johnsonattupuram",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "wadi-al-helo",
@@ -1570,7 +1792,13 @@
       "note": "Sweet valley with watchtower and archaeology; no official route length",
       "source": "https://gulfnews.com/living-in-uae/ask-us/eid-adventures-plan-a-road-trip-to-kalba--all-the-places-you-can-explore-from-hanging-gardens-to-mangroves-1.1712564899019",
       "length_km": null,
-      "difficulty": ""
+      "difficulty": "",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Palm_groves_and_cultivated_areas_in_Wadi_Al_Helo.jpg/960px-Palm_groves_and_cultivated_areas_in_Wadi_Al_Helo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Palm_groves_and_cultivated_areas_in_Wadi_Al_Helo.jpg",
+        "author": "IbrahimKumar",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "dibba-al-hisn-corniche",
@@ -1587,7 +1815,13 @@
       "facilities": "Jogging track, outdoor gyms, cafes at both ends",
       "season": "Oct-Apr",
       "note": "Corniche and split beach in Sharjah's Dibba enclave; coral reef nearby",
-      "source": "https://khaleejtimes.com/uae/clouds-corniche-coral-reef-4-experiences-uaes-dibba-al-hisn-offers"
+      "source": "https://khaleejtimes.com/uae/clouds-corniche-coral-reef-4-experiences-uaes-dibba-al-hisn-offers",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Dibba_Al-Hisn_Beach.jpg/960px-Dibba_Al-Hisn_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Dibba_Al-Hisn_Beach.jpg",
+        "author": "SurvivorNgugz",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "mleiha-desert-camp",
@@ -1604,7 +1838,13 @@
       "facilities": "Tents or yurts, bonfire area, BBQ dinner, stargazing",
       "season": "Oct-Apr",
       "note": "Shurooq-run camp in UNESCO Faya paleolandscape; dark skies",
-      "source": "https://thenationalnews.com/travel/2023/02/13/sharjah-launches-new-luxury-camping-experience-mleiha-glamping"
+      "source": "https://thenationalnews.com/travel/2023/02/13/sharjah-launches-new-luxury-camping-experience-mleiha-glamping",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Mleiha_Umm_an-Nar_Tomb.jpg/960px-Mleiha_Umm_an-Nar_Tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Mleiha_Umm_an-Nar_Tomb.jpg",
+        "author": "Nemravik",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "al-faya-desert",
@@ -1621,7 +1861,13 @@
       "facilities": "None (wild)",
       "season": "Nov-Mar",
       "note": "Calm desert listed for camping; check Sharjah rules before pitching",
-      "source": "https://www.khaleejtimes.com/travel/uae-attractions/scenic-views-starry-nights-10-of-the-best-camping-spots-in-the-uae"
+      "source": "https://www.khaleejtimes.com/travel/uae-attractions/scenic-views-starry-nights-10-of-the-best-camping-spots-in-the-uae",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Jebel_Faya.jpg/960px-Jebel_Faya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Jebel_Faya.jpg",
+        "author": "Alexandermcnabb",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "al-badayer-dunes",
@@ -1638,7 +1884,13 @@
       "facilities": "None (wild)",
       "season": "Nov-Mar",
       "note": "Golden dunes for off-roading, stargazing and sunrise camps",
-      "source": "https://www.khaleejtimes.com/travel/uae-attractions/scenic-views-starry-nights-10-of-the-best-camping-spots-in-the-uae"
+      "source": "https://www.khaleejtimes.com/travel/uae-attractions/scenic-views-starry-nights-10-of-the-best-camping-spots-in-the-uae",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Arabian_Desert_-_panoramio.jpg/960px-Arabian_Desert_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Arabian_Desert_-_panoramio.jpg",
+        "author": "Aidas U.",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "snoopy-island",
@@ -1655,7 +1907,13 @@
       "facilities": "Dive and boat operators at Al Aqah",
       "season": "Oct-May",
       "note": "Rocky islet shaped like the cartoon dog; easy shore snorkelling",
-      "source": "https://www.thenationalnews.com/travel/destinations/2021/12/24/exploring-the-uae-10-things-to-do-in-fujairah"
+      "source": "https://www.thenationalnews.com/travel/destinations/2021/12/24/exploring-the-uae-10-things-to-do-in-fujairah",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Snoopy_Island%2C_Al_Aqaa_-_Fujairah.jpg/960px-Snoopy_Island%2C_Al_Aqaa_-_Fujairah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Snoopy_Island,_Al_Aqaa_-_Fujairah.jpg",
+        "author": "Flounder Lee",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "al-aqah-beach-camp",
@@ -1672,7 +1930,13 @@
       "facilities": "None official; hotels nearby",
       "season": "Nov-Mar",
       "note": "Listed as Fujairah's most prominent camping area",
-      "source": "https://www.khaleejtimes.com/travel/uae-attractions/scenic-views-starry-nights-10-of-the-best-camping-spots-in-the-uae"
+      "source": "https://www.khaleejtimes.com/travel/uae-attractions/scenic-views-starry-nights-10-of-the-best-camping-spots-in-the-uae",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Aqah_In_Fujairah_-_United_Arab_Emirates_-_panoramio.jpg/960px-Aqah_In_Fujairah_-_United_Arab_Emirates_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Aqah_In_Fujairah_-_United_Arab_Emirates_-_panoramio.jpg",
+        "author": "Bin Al Stroker",
+        "license": "CC BY 3.0"
+      }
     },
     {
       "slug": "dibba-beach-fujairah",
@@ -1689,7 +1953,13 @@
       "facilities": "Public toilets, food trucks, camping and picnic area (reported)",
       "season": "Nov-Mar",
       "note": "Listing-site source only; confirm camp zone with Fujairah Municipality",
-      "source": "https://www.propertyfinder.ae/blog/dibba-beach-fujairah/"
+      "source": "https://www.propertyfinder.ae/blog/dibba-beach-fujairah/",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Far_hills_in_Fujairah_2012_03.jpg/960px-Far_hills_in_Fujairah_2012_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Far_hills_in_Fujairah_2012_03.jpg",
+        "author": "Aumars",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "dibba-rock",
@@ -1725,7 +1995,13 @@
       "note": "20 km of marked tracks in three grades; UAE's largest bike park",
       "source": "https://www.thenationalnews.com/travel/destinations/2021/12/24/exploring-the-uae-10-things-to-do-in-fujairah",
       "length_km": 20,
-      "difficulty": "easy-hard"
+      "difficulty": "easy-hard",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Fujairah_-_United_Arab_Emirates_-_panoramio.jpg/960px-Fujairah_-_United_Arab_Emirates_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Fujairah_-_United_Arab_Emirates_-_panoramio.jpg",
+        "author": "ykeiko",
+        "license": "CC BY-SA 3.0"
+      }
     },
     {
       "slug": "umbrella-beach-fujairah",
@@ -1759,7 +2035,13 @@
       "facilities": "None stated",
       "season": "Nov-Mar",
       "note": "Well-preserved 1830s fort deep in the Hajar; source is Lonely Planet",
-      "source": "https://www.lonelyplanet.com/united-arab-emirates/attractions/corniche/a/poi-sig/1433029/1332003"
+      "source": "https://www.lonelyplanet.com/united-arab-emirates/attractions/corniche/a/poi-sig/1433029/1332003",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Al_Hayl_Castle_by_cenpellegrini.jpg/960px-Al_Hayl_Castle_by_cenpellegrini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Al_Hayl_Castle_by_cenpellegrini.jpg",
+        "author": "Cenpellegrini",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "masfout-jebel-al-abyadh-trail",
@@ -1778,7 +2060,13 @@
       "note": "Official signed route over white rock hills; length not published",
       "source": "https://visit-ajman.ae/en/ajman-attractions/masfout-hiking/",
       "length_km": null,
-      "difficulty": ""
+      "difficulty": "",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Mouth_of_the_Wadi_Al_Mestib_in_the_Wadi_Hadf.jpg/960px-Mouth_of_the_Wadi_Al_Mestib_in_the_Wadi_Hadf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Mouth_of_the_Wadi_Al_Mestib_in_the_Wadi_Hadf.jpg",
+        "author": "IbrahimKumar",
+        "license": "CC BY-SA 4.0"
+      }
     },
     {
       "slug": "masfout-kholaiban-dam-trail",

@@ -50,7 +50,8 @@ export function placeFacts(p) {
   return facts;
 }
 
-// Small line drawings by terrain, in the app palette. No copied photos.
+// Small line drawings by terrain, in the app palette. Shown when a place has no photo;
+// place photos are openly licensed Wikimedia Commons files, credited with author and licence.
 const ART = {
   dune: '<path d="M0 70 C40 40 70 38 110 58 C140 72 170 50 200 44 L200 100 L0 100Z" fill="#D9C7A4"/><path d="M0 86 C50 66 100 74 140 84 C170 90 190 82 200 80 L200 100 L0 100Z" fill="#C9B489"/><circle cx="160" cy="24" r="10" fill="#B7791F"/>',
   desert: '<path d="M0 74 C60 62 120 66 200 58 L200 100 L0 100Z" fill="#D9C7A4"/><path d="M58 74 v-22 M58 60 h-8 v-8 M58 64 h7 v-10" stroke="#2F6B3F" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="160" cy="24" r="10" fill="#B7791F"/>',
