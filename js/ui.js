@@ -120,11 +120,16 @@ export function friendlyError(err) {
   if (/failed to fetch|network|load failed/i.test(msg)) return 'No signal right now. Check your connection and try again.';
   if (/cannot confirm your own/i.test(msg)) return 'You cannot confirm your own report. Ask another visitor to check it.';
   if (/already confirmed/i.test(msg)) return 'You have already confirmed this report.';
+  if (/trip is already closed/i.test(msg)) return 'This trip is already closed. Your result is in your passport.';
+  if (/trips_one_open_per_user/i.test(msg)) return 'You already have an open trip. Do its Clean Exit first.';
+  if (/PGRST116|cannot coerce the result/i.test(msg)) return 'That trip is no longer open. Check your passport for the result.';
+  if (/events_luma_https/i.test(msg)) return 'The event link must start with https://.';
+  if (/invalid time value/i.test(msg)) return 'Pick a valid date and time.';
   if (/already marked cleaned|already closed/i.test(msg)) return 'This spot is already marked cleaned.';
   if (/researcher access/i.test(msg)) return 'Researcher access is by approval only.';
   if (/sign in and accept/i.test(msg)) return 'Enter a nickname and accept the terms first.';
   if (/does not exist|schema cache|PGRST202|42883|42P01/i.test(msg)) {
-    return 'This action needs migration 0011_platform_loops.sql run in Supabase.';
+    return 'This feature is not available right now.';
   }
   if (msg.length > 110) return 'Could not complete that request. Please try again.';
   return msg;

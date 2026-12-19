@@ -11,7 +11,7 @@ export async function signin() {
   btn.onclick = async () => {
     const undo = busy(btn, 'Signing in…');
     try {
-      await D.signOut();
+      // No sign-out first: a wrong password must not end the camper's own session.
       await D.signInResearcher(email.value.trim(), pw.value);
       window.dispatchEvent(new Event('app:refresh'));
       location.hash = '#/research';
@@ -308,10 +308,10 @@ export async function record(id) {
 
   const reidSlot = el('div', { class: 'stack', style: 'margin-top:8px' });
   let reidSection = null;
-  if (r.kind === 'sighting') {
+  if (r.kind === 'sighting' && await D.reidAvailable()) {
     const reidBtn = el('button', {
       class: 'btn btn-outline btn-sm',
-      textContent: 'Find matching individual (MegaDescriptor)',
+      textContent: 'Find matching individual',
       onclick: async () => {
         const undo = busy(reidBtn, 'Matching…');
         try {
@@ -319,10 +319,10 @@ export async function record(id) {
           undo();
           if (!res?.ok) {
             const msg = res?.reason === 'space_not_configured'
-              ? 'Hugging Face Space not linked yet. Add REID_SPACE_URL in Supabase Edge Function Secrets.'
+              ? 'Animal re-ID is not switched on for this project.'
               : res?.reason === 'no_photo'
                 ? 'This sighting has no stored photo for visual matching.'
-                : 'Re-ID Space is waking up or unavailable right now. Try again in a moment.';
+                : 'Animal re-ID is not available right now. Try again in a moment.';
             reidSlot.replaceChildren(el('p', { class: 'sub', textContent: msg }));
             return;
           }

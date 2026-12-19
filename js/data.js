@@ -50,12 +50,18 @@ export async function profile() {
   }
 }
 
-export async function startAnonymous(displayName) {
+export async function startAnonymous(displayName, _retried = false) {
   need();
   const clean = (displayName || 'Visitor').trim().slice(0, 30) || 'Visitor';
   const s = await session();
   if (!s) check(await supa.auth.signInAnonymously({ options: { data: { display_name: clean } } }));
   const { data } = await supa.auth.getUser();
+  // A stored session whose account no longer exists: clear it and start a fresh one (once).
+  if (!data?.user) {
+    if (_retried) throw new Error('Could not start a session. Please try again.');
+    await supa.auth.signOut().catch(() => {});
+    return startAnonymous(displayName, true);
+  }
   check(await supa.from('profiles').update({
     display_name: clean,
     consent_version: CONSENT_VERSION,
@@ -175,38 +181,83 @@ export async function tripLedgerPoints(tripId) {
 }
 
 // ---------- reports + peer confirm + clean-up closure ----------
-async function sendReport(draft) {
-  const uid = (await session()).user.id;
-  const photo_path = draft.blob ? await uploadPhoto(uid, 'report', { blob: draft.blob }) : null;
+// True only when the failure is a lost connection, not a server refusal (RLS, validation, expired sign-in).
+export function isNetworkError(err) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
+  const msg = String(err?.message || err || '');
+  return /failed to fetch|networkerror|network request failed|load failed|network connection was lost|fetch failed|ERR_INTERNET_DISCONNECTED|ERR_NETWORK/i.test(msg);
+}
+
+// The photo is uploaded once; its path is kept on the draft so a retry never uploads it again.
+// A site picked from the cached site list can be off by up to ~1 km; if the server says the person is
+// not at that site, the record is saved with no site instead of being lost.
+async function sendReport(draft, { persist = false } = {}) {
+  const s = await session();
+  if (!s) throw new Error('Sign in and accept the terms first.');
+  const uid = s.user.id;
+  if (draft.blob && !draft.photo_path) {
+    draft.photo_path = await uploadPhoto(uid, 'report', { blob: draft.blob });
+    draft.blob = null;
+    if (persist) await saveDraft(draft).catch(() => {});
+  }
+  const photo_path = draft.photo_path || null;
   const rows = draft.rows || [draft.row];
   for (const r of rows) {
-    const { error } = await supa.from('reports').insert({ ...r, photo_path });
+    let { error } = await supa.from('reports').insert({ ...r, photo_path });
+    if (error && r.site_id && /not at this site/i.test(error.message || '')) {
+      ({ error } = await supa.from('reports').insert({ ...r, site_id: null, photo_path }));
+    }
     if (error && error.code !== '23505') throw new Error(error.message);
   }
 }
 
+// Only a real loss of signal saves a draft on the phone. Any other error goes back to the caller
+// so the person sees what went wrong instead of a false "No signal" message.
 export async function addReport(rowOrRows, photo) {
   need();
   const rows = Array.isArray(rowOrRows) ? rowOrRows : [rowOrRows];
-  const draft = { id: rows[0].id, rows, blob: photo?.blob || null, savedAt: Date.now() };
+  const s = await session();
+  if (!s) throw new Error('Sign in and accept the terms first.');
+  const draft = { id: rows[0].id, uid: s.user.id, rows, blob: photo?.blob || null, photo_path: null, savedAt: Date.now() };
   try {
     await sendReport(draft);
     return { sent: true };
   } catch (e) {
+    if (!isNetworkError(e)) throw e;
     await saveDraft(draft);
     return { sent: false, reason: e.message };
   }
 }
 
-export async function retryDrafts() {
-  if (!supa || !(await session())) return 0;
+// Drafts are only sent by the person who made them: a draft saved under another account stays on the
+// phone and is never re-attributed. A draft the server refuses (not a network error) is dropped, so it
+// does not sit in "waiting to send" forever. Only one retry runs at a time.
+let retrying = null;
+async function retryDraftsOnce() {
+  if (!supa) return 0;
+  const s = await session();
+  if (!s) return 0;
   let sent = 0;
   for (const d of await allDrafts()) {
-    try { await sendReport(d); await dropDraft(d.id); sent++; } catch (_e) { /* stays for next time */ }
+    if (d.uid && d.uid !== s.user.id) continue;
+    try {
+      await sendReport(d, { persist: true });
+      await dropDraft(d.id);
+      sent++;
+    } catch (e) {
+      if (!isNetworkError(e)) await dropDraft(d.id).catch(() => {});
+    }
   }
   return sent;
 }
-export const draftCount = async () => (await allDrafts()).length;
+export function retryDrafts() {
+  if (!retrying) retrying = retryDraftsOnce().finally(() => { retrying = null; });
+  return retrying;
+}
+export const draftCount = async () => {
+  const uid = (await session())?.user?.id;
+  return (await allDrafts()).filter(d => !d.uid || d.uid === uid).length;
+};
 
 export async function confirmReport(reportId, fix) {
   need();
@@ -280,6 +331,11 @@ export async function myEventRsvps() {
 
 export async function createEvent(payload) {
   need();
+  if (payload.lumaUrl) {
+    let ok = false;
+    try { ok = new URL(payload.lumaUrl).protocol === 'https:'; } catch { ok = false; }
+    if (!ok) throw new Error('The event link must start with https://.');
+  }
   return check(await supa.rpc('create_event', {
     p_title: payload.title,
     p_starts_at: payload.startsAt,
@@ -399,4 +455,31 @@ export async function runAnimalReId(reportId) {
   });
   if (error) throw new Error(error.message);
   return data;
+}
+
+// Is animal re-ID switched on for this project? Asks the server once per session with an empty id:
+// it answers "space_not_configured" when no re-ID service is linked, and "not found" (404) when one is.
+// Any other answer (offline, not a researcher) hides the feature.
+let reidProbe = null;
+export function reidAvailable() {
+  if (!supa) return Promise.resolve(false);
+  if (!reidProbe) {
+    reidProbe = (async () => {
+      try {
+        const cached = sessionStorage.getItem('hima:reid');
+        if (cached === '1' || cached === '0') return cached === '1';
+      } catch { /* storage off */ }
+      let ok = false;
+      try {
+        const { data, error } = await supa.functions.invoke('reid-match', {
+          body: { report_id: '00000000-0000-0000-0000-000000000000' },
+        });
+        if (data?.reason === 'space_not_configured') ok = false;
+        else if (error?.context?.status === 404 || data?.reason === 'not_found') ok = true;
+      } catch (_e) { ok = false; }
+      try { sessionStorage.setItem('hima:reid', ok ? '1' : '0'); } catch { /* storage off */ }
+      return ok;
+    })();
+  }
+  return reidProbe;
 }

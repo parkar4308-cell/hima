@@ -5,6 +5,33 @@ import { getFix } from './geo.js';
 
 // datetime-local wants the phone's local time, not UTC (UAE is +4 h).
 const toLocalInput = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+
+// Links typed or pasted by people are only ever rendered or saved as https:// (or http:// when shown).
+// Anything else (javascript:, data:, ...) is dropped. A link with no scheme gets https:// added.
+export function safeHttpUrl(raw, { httpsOnly = false } = {}) {
+  let v = String(raw || '').trim();
+  if (!v) return null;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v.replace(/^\/+/, '');
+  try {
+    const u = new URL(v);
+    if (u.protocol === 'https:') return u.href;
+    if (u.protocol === 'http:' && !httpsOnly) return u.href;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// The server accepts event check-ins from 1 h before the start to 1 h after the end (8 h when no end is set).
+const HOUR = 3600000;
+function checkinWindow(ev) {
+  const start = new Date(ev.starts_at).getTime();
+  if (!Number.isFinite(start)) return { open: false, upcoming: false };
+  const endRaw = ev.ends_at ? new Date(ev.ends_at).getTime() : NaN;
+  const end = Number.isFinite(endRaw) ? endRaw : start + 8 * HOUR;
+  const now = Date.now();
+  return { open: now >= start - HOUR && now <= end + HOUR, upcoming: now < start - HOUR };
+}
 import * as D from './data.js';
 import { ensureContributor, roleTopbarPill } from './views-shared.js';
 
@@ -67,11 +94,18 @@ export async function eventsView() {
         },
       });
 
-      const rightBtn = ev.luma_url && !going
-        ? el('a', { class: 'btn btn-outline btn-sm', href: ev.luma_url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Open on Luma' })
-        : el('button', {
+      const link = safeHttpUrl(ev.luma_url);
+      const win = checkinWindow(ev);
+      const pts = ev.status === 'approved' ? ' (+10)' : '';
+      const rightBtn = link && !going
+        ? el('a', { class: 'btn btn-outline btn-sm', href: link, target: '_blank', rel: 'noopener noreferrer', textContent: 'Open event page' })
+        : !checkedIn && !win.open
+          ? (win.upcoming
+              ? el('button', { class: 'btn btn-outline btn-sm', disabled: true, textContent: 'Check-in opens 1 h before' })
+              : null)
+          : el('button', {
             class: checkedIn ? 'btn btn-outline btn-sm' : 'btn btn-mangrove btn-sm',
-            textContent: checkedIn ? 'Checked in (+10)' : 'Check in (+10)',
+            textContent: checkedIn ? `Checked in${pts}` : `Check in${pts}`,
             disabled: checkedIn,
             onclick: async () => {
               const p = await ensureContributor();
@@ -169,7 +203,7 @@ function openHostSheet(sites, onCreated) {
         if (!ev) return say('AI extraction is offline right now — fill the fields below.');
         if (ev.is_environment_event === false) return say('That did not look like an environmental event.');
         if (ev.title) title.value = ev.title;
-        if (ev.starts_at) starts.value = toLocalInput(new Date(ev.starts_at));
+        if (ev.starts_at && Number.isFinite(new Date(ev.starts_at).getTime())) starts.value = toLocalInput(new Date(ev.starts_at));
         if (ev.location_text) location.value = ev.location_text;
         if (ev.organiser_name) organiser.value = ev.organiser_name;
         if (ev.description) desc.value = ev.description;
@@ -183,10 +217,13 @@ function openHostSheet(sites, onCreated) {
 
       importBtn.onclick = async () => {
         if (!urlInput.value.trim()) return say('Paste a public event URL first.');
+        const link = safeHttpUrl(urlInput.value, { httpsOnly: true });
+        if (!link) return say('That link does not look right. Use a web link that starts with https://.');
+        urlInput.value = link;
         const p = await ensureContributor();
         if (!p) return;
         const undo = busy(importBtn, 'Reading…');
-        const ev = await D.extractEventInfo({ url: urlInput.value.trim() });
+        const ev = await D.extractEventInfo({ url: link });
         undo();
         fillFromExtracted(ev);
       };
@@ -211,17 +248,24 @@ function openHostSheet(sites, onCreated) {
       const saveBtn = el('button', { class: 'btn btn-primary', textContent: 'Publish event (unverified)' });
       saveBtn.onclick = async () => {
         if (!title.value.trim()) return say('Enter an event title.');
+        const startDate = starts.value ? new Date(starts.value) : null;
+        if (!startDate || !Number.isFinite(startDate.getTime())) return say('Pick a date and time for the event.');
+        let lumaUrl = null;
+        if (urlInput.value.trim()) {
+          lumaUrl = safeHttpUrl(urlInput.value, { httpsOnly: true });
+          if (!lumaUrl) return say('The event link must be a web link that starts with https://.');
+        }
         const p = await ensureContributor();
         if (!p) return;
         const undo = busy(saveBtn, 'Saving…');
         try {
           await D.createEvent({
             title: title.value.trim(),
-            startsAt: new Date(starts.value).toISOString(),
+            startsAt: startDate.toISOString(),
             siteId: siteSelect.value || null,
             locationText: location.value.trim(),
             description: desc.value.trim(),
-            lumaUrl: urlInput.value.trim() || null,
+            lumaUrl,
             organiserName: organiser.value.trim(),
             category: category.value,
           });
