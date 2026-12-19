@@ -16,6 +16,8 @@ Milestone 3 closed on Dec 15, 2026 at 23:59. Commits since then:
 - `b3f26e9` (Dec 19, 2026): the app now opens offline after one visit (service worker caches the app and its libraries); event links accept only https; records queue offline only on real network errors; friendly error messages; photos capped at 650 KB.
 - `6e50b55` (Dec 19, 2026): Home draws at once with a 3-step "How Clean Exit works" strip; Clean here first shows only this site; Places lists Al Dhafra and open spots first; map legend; Save stays off until a photo and type are chosen; check-in and Clean Exit ignore double taps and keep the photo on retry.
 - `22a2123` (Dec 19, 2026): removed 30 wrong or reused place photos and replaced 11 (66 places now have a credited Wikimedia Commons photo).
+- `eb28a35` (Dec 19, 2026): removed the Jebel Yibir summit (military, closed to the public), added a permit note to Fossil Rock, and a judge step for the AI photo hint.
+- `7ca63f6` (Dec 19, 2026): stronger borders and badges for outdoor contrast; sheets are real dialogs (Escape, focus, stacking); a countdown before Clean Exit opens; clear offline notices instead of "no trip" or "0 points".
 
 A hima is the traditional Arabian commons that the people who use it guard together. Hima turns campers and beach visitors in Al Dhafra into that guard: they log litter and wildlife where they stand, prove they left their pitch clean, and give researchers data they can use.
 
