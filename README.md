@@ -13,7 +13,9 @@ Milestone 3 closed on Dec 15, 2026 at 23:59. Commits since then:
 
 - `4620d4d` (Dec 17, 2026): MIT licence and Milestone 3 test results added to this README.
 - Dec 19, 2026: added [JUDGES.md](JUDGES.md) and brought this README up to date (migration range, stale next steps, judge links).
-<!-- FINAL_CHANGES -->
+- `b3f26e9` (Dec 19, 2026): the app now opens offline after one visit (service worker caches the app and its libraries); event links accept only https; records queue offline only on real network errors; friendly error messages; photos capped at 650 KB.
+- `6e50b55` (Dec 19, 2026): Home draws at once with a 3-step "How Clean Exit works" strip; Clean here first shows only this site; Places lists Al Dhafra and open spots first; map legend; Save stays off until a photo and type are chosen; check-in and Clean Exit ignore double taps and keep the photo on retry.
+- `22a2123` (Dec 19, 2026): removed 30 wrong or reused place photos and replaced 11 (66 places now have a credited Wikimedia Commons photo).
 
 A hima is the traditional Arabian commons that the people who use it guard together. Hima turns campers and beach visitors in Al Dhafra into that guard: they log litter and wildlife where they stand, prove they left their pitch clean, and give researchers data they can use.
 
